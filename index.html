@@ -95,12 +95,6 @@
         /* Custom Dark-Gold Luxury Map Filter */
         .gala-map-dark-gold {
             filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(105%) saturate(85%) sepia(18%);
-            transition: filter 0.45s ease;
-        }
-
-        .gala-map-standard {
-            filter: none;
-            transition: filter 0.45s ease;
         }
 
         /* Envelope Cover Transition */
@@ -322,16 +316,6 @@
                     <span class="pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-gold/80 rounded-tr-md"></span>
                     <span class="pointer-events-none absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-gold/80 rounded-bl-md"></span>
                     <span class="pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-gold/80 rounded-br-md"></span>
-
-                    <!-- Map Style Toggle Button (Dark Gold vs Original) -->
-                    <button
-                        type="button"
-                        id="map-theme-toggle"
-                        onclick="toggleMapTheme()"
-                        class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-velvet/90 hover:bg-crimsonDark border border-gold/60 text-goldLight text-[10px] font-semibold tracking-wider uppercase shadow-lg backdrop-blur-md flex items-center gap-1.5 transition cursor-pointer">
-                        <span id="map-theme-dot" class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-                        <span id="map-theme-label">Mode Peta Asli</span>
-                    </button>
 
                     <!-- Floating VIP Venue Badge Overlay -->
                     <div class="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between px-3 py-2 rounded-xl bg-velvet/90 border border-gold/45 backdrop-blur-md shadow-lg">
@@ -798,29 +782,6 @@
             const modal = document.getElementById('custom-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
-
-        // Toggle between Custom Dark-Gold Map Theme and Standard Map Colors
-        let isDarkGoldMap = true;
-        function toggleMapTheme() {
-            const iframe = document.getElementById('gala-map-iframe');
-            const label = document.getElementById('map-theme-label');
-            const dot = document.getElementById('map-theme-dot');
-
-            isDarkGoldMap = !isDarkGoldMap;
-            if (isDarkGoldMap) {
-                iframe.classList.remove('gala-map-standard');
-                iframe.classList.add('gala-map-dark-gold');
-                label.textContent = 'Mode Peta Asli';
-                dot.classList.remove('bg-emerald-400');
-                dot.classList.add('bg-gold');
-            } else {
-                iframe.classList.remove('gala-map-dark-gold');
-                iframe.classList.add('gala-map-standard');
-                label.textContent = 'Mode Gelap Emas';
-                dot.classList.remove('bg-gold');
-                dot.classList.add('bg-emerald-400');
-            }
         }
 
         function saveToCalendar() {
