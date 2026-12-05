@@ -616,76 +616,210 @@
     <!-- ========================================== -->
     <!-- FLOATING AUDIO TOGGLE & BOTTOM NAV BAR     -->
     <!-- ========================================== -->
-    <!-- Floating Music Button -->
-    <button id="music-toggle-btn" onclick="toggleAudio()" title="Putar / Hentikan Musik Gala" class="fixed bottom-20 right-4 sm:right-[calc(50%-220px)] z-40 w-11 h-11 rounded-full bg-velvetLight border border-gold/60 shadow-xl flex items-center justify-center text-gold cursor-pointer hover:scale-105 transition">
-        <svg id="music-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
-        </svg>
-    </button>
-
-    <!-- Bottom Wedding-Style Navigation Bar -->
-    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[440px] rounded-full bg-velvetLight/95 backdrop-blur-md border border-gold/40 shadow-2xl px-2 py-2 flex items-center justify-around">
-        <a href="#section-home" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
-            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span class="text-[10px]">Sampul</span>
-        </a>
-        <a href="#section-event" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
-            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span class="text-[10px]">Acara</span>
-        </a>
-        <a href="#section-dresscode" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
-            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-            <span class="text-[10px]">Dress Code</span>
-        </a>
-        <a href="#section-rundown" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
-            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span class="text-[10px]">Rundown</span>
-        </a>
-        <a href="#section-rsvp" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
-            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-            <span class="text-[10px]">RSVP</span>
-        </a>
-    </nav>
-
-    <!-- ========================================== -->
-    <!-- CUSTOM MODAL / MESSAGE BOX (NO ALERT())    -->
-    <!-- ========================================== -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-5">
-        <div class="w-full max-w-sm rounded-3xl bg-velvetLight border border-gold/50 p-6 text-center shadow-2xl">
-            <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 text-gold flex items-center justify-center mx-auto mb-3 text-xl">
-                ✨
+    <!-- Collapsible Spotify Jazz Track Mini-Player Card -->
+    <div id="spotify-drawer" class="fixed bottom-36 right-4 sm:right-[calc(50%-220px)] z-40 w-[300px] max-w-[calc(100vw-2rem)] rounded-2xl bg-velvetLight/95 backdrop-blur-md border border-gold/50 shadow-2xl p-3 transition-all duration-300 opacity-0 translate-y-3 pointer-events-none">
+        <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-[10px] uppercase tracking-widest text-goldLight font-bold">Gala Jazz Soundtrack</span>
             </div>
-            <h4 id="modal-title" class="font-serif text-xl font-bold text-goldLight">Informasi Acara</h4>
-            <p id="modal-body" class="text-xs text-ivory/80 mt-2 leading-relaxed"></p>
-            <button onclick="closeModal()" class="mt-5 w-full py-2.5 rounded-xl bg-gold text-velvet font-bold text-xs uppercase tracking-wider cursor-pointer">
-                Tutup
-            </button>
+            <button onclick="toggleSpotifyDrawer(false)" class="text-ivory/60 hover:text-gold text-xs px-1.5 py-0.5 cursor-pointer" title="Tutup Player">✕</button>
         </div>
+        <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/6uEhZ4CFLVZnc54yTdzDRM?utm_source=generator&theme=0"
+            width="100%"
+            height="80"
+            frameBorder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify Gala Jazz Soundtrack">
+        </iframe>
+        <p class="text-[9px] text-ivory/50 mt-1.5 text-center">Tekan play pada Spotify untuk mendengarkan versi rekaman asli</p>
     </div>
 
-    <script>
-        // 1. Parse Guest Name from URL Query Param (?to=Nama+Tamu)
-        function initGuestName() {
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const guestName = params.get('to');
-                if (guestName && guestName.trim() !== '') {
-                    const cleanName = guestName.trim();
-                    document.getElementById('guest-name-display').textContent = cleanName;
-                    const rsvpInput = document.getElementById('rsvp-name');
-                    if (rsvpInput) rsvpInput.value = cleanName;
-                }
-            } catch (e) {
-                console.error("Error parsing URL query:", e);
-            }
-        }
+    <!-- Floating Audio Controls (Lounge Jazz Synth + Spotify Pill) -->
+    <div class="fixed bottom-20 right-4 sm:right-[calc(50%-220px)] z-40 flex items-center gap-2">
+        <!-- Spotify Mini-Player Trigger Button -->
+        <button id="spotify-toggle-btn" onclick="toggleSpotifyDrawer()" title="Buka Spotify Jazz Track" class="h-10 px-3 rounded-full bg-velvetLight/95 border border-gold/50 shadow-xl flex items-center gap-1.5 text-goldLight hover:border-gold cursor-pointer hover:scale-105 transition">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+            <span class="text-[10px] font-semibold tracking-wider uppercase">Spotify</span>
+        </button>
 
-        // 2. Web Audio API Ambient Gala Chime Synthesizer (No external MP3 URLs needed)
+        <!-- Floating Lounge Jazz Synth Toggle Button -->
+        <button id="music-toggle-btn" onclick="toggleAudio()" title="Putar / Hentikan Lounge Jazz" class="w-11 h-11 rounded-full bg-velvetLight border border-gold/60 shadow-xl flex items-center justify-center text-gold cursor-pointer hover:scale-105 transition">
+            <svg id="music-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Bottom Wedding-Style Navigation Bar -->
+        // 2. Web Audio API Late-Night Cocktail / Lounge Jazz Generator
+        // Plays warm ii-V-I-vi jazz progressions (Gm9 -> C13 -> Fmaj9 -> D7b9)
+        // with Rhodes electric piano timbre, walking upright bass, and subtle brushed ride cymbal.
         let audioCtx = null;
         let isPlaying = false;
-        let chimeInterval = null;
+        let jazzLoopTimer = null;
+        let noiseBuffer = null;
+        let jazzStep = 0;
 
-        function playSoftGalaChord() {
+        const JAZZ_PROGRESSION = [
+            {
+                // Bar 1: Gm9 (ii9)
+                chords: [196.00, 233.08, 293.66, 349.23, 440.00], // G3, Bb3, D4, F4, A4
+                bass: [98.00, 116.54, 146.83, 123.47] // G2 -> Bb2 -> D3 -> B2 (chromatic approach)
+            },
+            {
+                // Bar 2: C13 (V13)
+                chords: [196.00, 233.08, 293.66, 329.63, 440.00], // G3, Bb3, D4, E4, A4
+                bass: [130.81, 164.81, 196.00, 185.00] // C3 -> E3 -> G3 -> Gb3
+            },
+            {
+                // Bar 3: Fmaj9 (Imaj9)
+                chords: [174.61, 220.00, 261.63, 329.63, 392.00], // F3, A3, C4, E4, G4
+                bass: [174.61, 130.81, 110.00, 138.59] // F3 -> C3 -> A2 -> C#3
+            },
+            {
+                // Bar 4: D7b9 (VI7alt)
+                chords: [174.61, 207.65, 261.63, 311.13, 392.00], // F3, Ab3, C4, Eb4, G4 (or F#3, C4, Eb4, G4)
+                bass: [146.83, 110.00, 98.00, 103.83] // D3 -> A2 -> G2 -> Ab2
+            }
+        ];
+
+        function createBrushNoiseBuffer(ctx) {
+            const bufferSize = ctx.sampleRate * 1.5;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99765 * b0 + white * 0.0990460;
+                b1 = 0.96300 * b1 + white * 0.2965164;
+                b2 = 0.57000 * b2 + white * 1.0526913;
+                data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.15;
+            }
+            return buffer;
+        }
+
+        function triggerRhodesChord(ctx, freqs, startTime, duration) {
+            // Subtle stereo/amp tremolo LFO
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            lfo.frequency.setValueAtTime(3.8, startTime);
+            lfoGain.gain.setValueAtTime(0.008, startTime);
+
+            const masterChordGain = ctx.createGain();
+            masterChordGain.gain.setValueAtTime(0.0001, startTime);
+            masterChordGain.gain.linearRampToValueAtTime(0.032, startTime + 0.09);
+            masterChordGain.gain.exponentialRampToValueAtTime(0.014, startTime + duration * 0.55);
+            masterChordGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            const warmFilter = ctx.createBiquadFilter();
+            warmFilter.type = 'lowpass';
+            warmFilter.frequency.setValueAtTime(1150, startTime);
+            warmFilter.Q.setValueAtTime(0.8, startTime);
+
+            lfo.connect(lfoGain);
+            lfoGain.connect(masterChordGain.gain);
+            warmFilter.connect(masterChordGain);
+            masterChordGain.connect(ctx.destination);
+
+            freqs.forEach((freq, idx) => {
+                // Slight rolled chord timing like a jazz pianist's touch
+                const noteStart = startTime + idx * 0.028;
+
+                // Fundamental warm sine
+                const osc1 = ctx.createOscillator();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, noteStart);
+
+                // Soft bell-like tine overtone (2x harmonic)
+                const osc2 = ctx.createOscillator();
+                const tineGain = ctx.createGain();
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, noteStart);
+                tineGain.gain.setValueAtTime(0.18, noteStart);
+                tineGain.gain.exponentialRampToValueAtTime(0.001, noteStart + 0.45);
+
+                osc1.connect(warmFilter);
+                osc2.connect(tineGain);
+                tineGain.connect(warmFilter);
+
+                osc1.start(noteStart);
+                osc2.start(noteStart);
+                osc1.stop(startTime + duration + 0.05);
+                osc2.stop(startTime + duration + 0.05);
+            });
+
+            lfo.start(startTime);
+            lfo.stop(startTime + duration + 0.05);
+        }
+
+        function triggerUprightBass(ctx, freq, startTime, duration) {
+            const osc = ctx.createOscillator();
+            const subOsc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            subOsc.type = 'sine';
+            subOsc.frequency.setValueAtTime(freq, startTime);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(420, startTime);
+            filter.frequency.exponentialRampToValueAtTime(190, startTime + duration * 0.85);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(0.085, startTime + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.95);
+
+            osc.connect(filter);
+            subOsc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(startTime);
+            subOsc.start(startTime);
+            osc.stop(startTime + duration);
+            subOsc.stop(startTime + duration);
+        }
+
+        function triggerBrushedRide(ctx, startTime, isSwungAccent) {
+            if (!noiseBuffer) {
+                noiseBuffer = createBrushNoiseBuffer(ctx);
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = noiseBuffer;
+
+            const bandpass = ctx.createBiquadFilter();
+            bandpass.type = 'bandpass';
+            bandpass.frequency.setValueAtTime(5200, startTime);
+            bandpass.Q.setValueAtTime(1.6, startTime);
+
+            const gain = ctx.createGain();
+            const peak = isSwungAccent ? 0.015 : 0.009;
+            const decay = isSwungAccent ? 0.24 : 0.14;
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(peak, startTime + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + decay);
+
+            src.connect(bandpass);
+            bandpass.connect(gain);
+            gain.connect(ctx.destination);
+
+            src.start(startTime);
+            src.stop(startTime + decay + 0.05);
+        }
+
+        function playJazzBar() {
+            if (!isPlaying) return;
             if (!audioCtx) {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             }
@@ -693,26 +827,42 @@
                 audioCtx.resume();
             }
 
-            // Elegant warm major 9th arpeggio notes (C4, E4, G4, B4, D5)
-            const notes = [261.63, 329.63, 392.00, 493.88, 587.33];
-            const now = audioCtx.currentTime;
+            // Relaxed lounge tempo (~76 BPM -> 1 quarter beat = 0.79s, 1 bar = 3.16s)
+            const beat = 0.79;
+            const now = audioCtx.currentTime + 0.04;
+            const barData = JAZZ_PROGRESSION[jazzStep % JAZZ_PROGRESSION.length];
 
-            notes.forEach((freq, idx) => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, now + idx * 0.35);
+            // Syncopated jazz comping (Beat 1 and anticipated "and" of Beat 2)
+            triggerRhodesChord(audioCtx, barData.chords, now, beat * 1.45);
+            triggerRhodesChord(audioCtx, barData.chords, now + beat * 1.66, beat * 2.25);
 
-                gain.gain.setValueAtTime(0.0001, now + idx * 0.35);
-                gain.gain.exponentialRampToValueAtTime(0.035, now + idx * 0.35 + 0.15);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.35 + 2.4);
+            // Walking upright bass on all 4 quarter beats + swing ride cymbal pattern
+            barData.bass.forEach((bassFreq, bIdx) => {
+                const beatStart = now + bIdx * beat;
+                triggerUprightBass(audioCtx, bassFreq, beatStart, beat * 0.92);
 
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc.start(now + idx * 0.35);
-                osc.stop(now + idx * 0.35 + 2.5);
+                // Jazz ride pattern: 1, 2-and-3, 4-and
+                triggerBrushedRide(audioCtx, beatStart, bIdx === 1 || bIdx === 3);
+                if (bIdx === 1 || bIdx === 3) {
+                    // Triplet swing feel (2/3 of beat)
+                    triggerBrushedRide(audioCtx, beatStart + beat * 0.66, false);
+                }
             });
+
+            jazzStep++;
+            jazzLoopTimer = setTimeout(playJazzBar, beat * 4 * 1000);
+        }
+
+        function stopSynthAudio() {
+            isPlaying = false;
+            if (jazzLoopTimer) {
+                clearTimeout(jazzLoopTimer);
+                jazzLoopTimer = null;
+            }
+            const btn = document.getElementById('music-toggle-btn');
+            const icon = document.getElementById('music-icon');
+            if (icon) icon.classList.remove('animate-spin-slow');
+            if (btn) btn.classList.remove('ring-2', 'ring-gold');
         }
 
         function toggleAudio() {
@@ -721,17 +871,43 @@
 
             if (!isPlaying) {
                 isPlaying = true;
-                playSoftGalaChord();
-                chimeInterval = setInterval(playSoftGalaChord, 5200);
+                playJazzBar();
                 icon.classList.add('animate-spin-slow');
                 btn.classList.add('ring-2', 'ring-gold');
             } else {
-                isPlaying = false;
-                clearInterval(chimeInterval);
-                icon.classList.remove('animate-spin-slow');
-                btn.classList.remove('ring-2', 'ring-gold');
+                stopSynthAudio();
             }
         }
+
+        // Toggle Collapsible Spotify Jazz Track Mini-Player Drawer
+        let isSpotifyDrawerOpen = false;
+        function toggleSpotifyDrawer(forceState) {
+            const drawer = document.getElementById('spotify-drawer');
+            const spotifyBtn = document.getElementById('spotify-toggle-btn');
+            isSpotifyDrawerOpen = typeof forceState === 'boolean' ? forceState : !isSpotifyDrawerOpen;
+
+            if (isSpotifyDrawerOpen) {
+                drawer.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+                drawer.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                spotifyBtn.classList.add('ring-2', 'ring-emerald-400/70');
+            } else {
+                drawer.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+                drawer.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                spotifyBtn.classList.remove('ring-2', 'ring-emerald-400/70');
+            }
+        }
+
+        // Automatically pause built-in synth if guest interacts with the Spotify iframe widget
+        window.addEventListener('blur', () => {
+            setTimeout(() => {
+                if (document.activeElement && document.activeElement.tagName === 'IFRAME' &&
+                    document.activeElement.src && document.activeElement.src.includes('spotify.com')) {
+                    if (isPlaying) {
+                        stopSynthAudio();
+                    }
+                }
+            }, 100);
+        });
 
         // 3. Open Envelope Cover Screen
         function openInvitation() {
