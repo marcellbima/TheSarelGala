@@ -803,12 +803,32 @@
         // ============================================================
         // 3. OPEN ENVELOPE COVER SCREEN & START MUSIC IMMEDIATELY
         // ============================================================
+        // Selalu mulai dari paling atas: matikan restore scroll browser,
+        // kunci scroll selama cover tampil, dan reset ke atas saat undangan dibuka.
+        try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
+        function scrollToTop() {
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        }
+
+        function lockScroll(lock) {
+            const v = lock ? 'hidden' : '';
+            document.documentElement.style.overflow = v;
+            document.body.style.overflow = v;
+        }
+
         window.openInvitation = function () {
             try {
                 const cover = document.getElementById('cover-screen');
                 if (cover) {
                     cover.classList.add('opened');
                 }
+                lockScroll(false);
+                scrollToTop();
+                setTimeout(scrollToTop, 60);
+                setTimeout(scrollToTop, 950);
                 if (!isPlaying) {
                     startMusic();
                 }
@@ -875,7 +895,7 @@
             modal.classList.remove('flex');
         };
 
-        window.saveToCalendar = function () {
+        window.downloadIcs = function () {
             try {
                 const icsContent = [
                     'BEGIN:VCALENDAR',
@@ -905,8 +925,8 @@
 
                 window.showModal(
                     '📅',
-                    'Berhasil Disimpan ke Kalender!',
-                    'File kalender <strong>The-Sarel-Gala-2026.ics</strong> telah terunduh.<br><br>Silakan buka file tersebut untuk menambahkan pengingat acara <strong>Selasa, 22 Desember 2026 (17:00 WIB)</strong> ke kalender perangkat Anda!'
+                    'Hampir Selesai!',
+                    'File <strong>The-Sarel-Gala-2026.ics</strong> telah terunduh. Buka file tersebut, lalu pilih <strong>Tambahkan</strong> agar acara <strong>Selasa, 22 Desember 2026 (17:00 WIB)</strong> masuk ke kalender Anda.'
                 );
             } catch (err) {
                 console.warn('Calendar download fallback:', err);
@@ -916,6 +936,25 @@
                     '<strong>The Sarel Gala 2026 (Sarel 10th Anniversary)</strong><br>Selasa, 22 Desember 2026 • Pukul 17:00 WIB — Selesai<br>Lokasi: PT Sarel Sentra Inspira'
                 );
             }
+        };
+
+        window.saveToCalendar = function () {
+            const gUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+                + '&text=' + encodeURIComponent('The Sarel Gala 2026 — Sarel 10th Anniversary')
+                + '&dates=20261222T100000Z/20261222T160000Z'
+                + '&details=' + encodeURIComponent('Perayaan 10th Anniversary PT Sarel Sentra Inspira! Dress Code Wajib: Gala / Red Carpet Attire (The Devil Wears Prada, Toy Story, atau Jumanji).')
+                + '&location=' + encodeURIComponent('PT Sarel Sentra Inspira, Jl. Boulevard Barat Raya, Kelapa Gading, Jakarta Utara')
+                + '&ctz=Asia/Jakarta';
+            const btnCls = 'block w-full text-center px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition active:scale-95';
+            window.showModal(
+                '📅',
+                'Simpan ke Kalender',
+                'Pilih kalender Anda, lalu tekan <strong>Simpan</strong> di halaman yang terbuka.'
+                + '<span class="block mt-4 space-y-2.5">'
+                + '<a href="' + gUrl + '" target="_blank" rel="noopener" onclick="window.closeModal()" class="btn-gold-shimmer ' + btnCls + '">Google Calendar</a>'
+                + '<a href="#" onclick="window.downloadIcs(); return false;" class="' + btnCls + ' border border-gold/60 bg-velvetLight text-goldLight">Apple / Outlook / Lainnya (.ics)</a>'
+                + '</span>'
+            );
         };
 
         window.selectThemePreview = function (index) {
@@ -1018,9 +1057,22 @@
 
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
+            if (location.hash) {
+                try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+            }
+            lockScroll(true);
+            scrollToTop();
             initGuestName();
             updateCountdown();
             setInterval(updateCountdown, 1000);
+        });
+        window.addEventListener('load', () => {
+            const cover = document.getElementById('cover-screen');
+            if (cover && !cover.classList.contains('opened')) scrollToTop();
+        });
+        window.addEventListener('pageshow', (e) => {
+            const cover = document.getElementById('cover-screen');
+            if (cover && !cover.classList.contains('opened')) { lockScroll(true); scrollToTop(); }
         });
     </script>
 </body>
