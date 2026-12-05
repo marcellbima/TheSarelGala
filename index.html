@@ -219,8 +219,8 @@
 
             <!-- Tentative Date Notice -->
             <div class="mt-6 inline-block px-4 py-1.5 rounded-xl bg-gold/10 border border-gold/30">
-                <p class="text-xs font-semibold text-goldLight tracking-wide">Sabtu, 22 Desember 2026</p>
-                <p class="text-[10px] text-ivory/60 italic mt-0.5">*Tanggal & lokasi final akan segera dikonfirmasi</p>
+                <p class="text-xs font-semibold text-goldLight tracking-wide">Selasa, 22 Desember 2026 • 17:00 WIB</p>
+                <p class="text-[10px] text-ivory/70 mt-0.5">PT Sarel Sentra Inspira, Jakarta Utara</p>
             </div>
 
             <!-- Live Countdown Timer -->
@@ -276,7 +276,7 @@
                 <h4 class="font-serif text-xl font-bold text-goldLight">Gala Dinner & Awarding Night</h4>
                 
                 <div class="my-4 py-4 border-y border-gold/15 space-y-2">
-                    <p class="text-sm font-semibold text-ivory">Sabtu, 22 Desember 2026 <span class="text-xs font-normal text-gold">(TBA)</span></p>
+                    <p class="text-sm font-semibold text-ivory">Selasa, 22 Desember 2026</p>
                     <p class="text-xs text-ivory/80 flex items-center justify-center gap-1.5">
                         <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -285,17 +285,29 @@
                     </p>
                 </div>
 
-                <div class="mb-5">
-                    <p class="text-sm font-semibold text-goldLight">Grand Ballroom / Venue TBA</p>
-                    <p class="text-xs text-ivory/70 mt-1">Jakarta — Lokasi detail & akses parkir VIP akan diperbarui setelah survei lokasi final.</p>
+                <div class="mb-4">
+                    <p class="text-sm font-semibold text-goldLight">PT Sarel Sentra Inspira</p>
+                    <p class="text-xs text-ivory/70 mt-1">Kelapa Gading, Jakarta Utara — Lokasi perayaan 10th Anniversary Sarel Sentra Inspira.</p>
                 </div>
 
-                <button onclick="openMapModal()" class="w-full py-3 px-4 rounded-xl bg-crimson hover:bg-crimsonDark border border-gold/40 text-ivory text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer">
+                <!-- Embedded Google Maps -->
+                <div class="w-full h-56 rounded-2xl border border-gold/30 overflow-hidden mb-5 shadow-inner bg-velvet">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.8891118884653!2d106.89388040000001!3d-6.1455931999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5fdd4403c83%3A0x4ebe4be6eebd3c10!2sPT%20Sarel%20Sentra%20Inspira!5e0!3m2!1sen!2sid!4v1796463191548!5m2!1sen!2sid"
+                        class="w-full h-full border-0"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        title="Peta Lokasi PT Sarel Sentra Inspira">
+                    </iframe>
+                </div>
+
+                <a href="https://maps.google.com/?q=PT+Sarel+Sentra+Inspira" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-crimson hover:bg-crimsonDark border border-gold/40 text-ivory text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer">
                     <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
                     </svg>
-                    <span>Lihat Lokasi / Google Maps</span>
-                </button>
+                    <span>Buka di Google Maps</span>
+                </a>
             </div>
         </section>
 
@@ -745,18 +757,36 @@
         }
 
         function saveToCalendar() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Sarel Sentra Inspira//The Sarel Gala 2026//ID',
+                'BEGIN:VEVENT',
+                'UID:sarel-gala-2026@sarel.co.id',
+                'DTSTAMP:20261205T090000Z',
+                'DTSTART;TZID=Asia/Jakarta:20261222T170000',
+                'DTEND;TZID=Asia/Jakarta:20261222T220000',
+                'SUMMARY:The Sarel Gala 2026 — Sarel 10th Anniversary',
+                'DESCRIPTION:Perayaan 10th Anniversary Sarel Sentra Inspira. Wajib mengenakan Dress Code Gala / Red Carpet sesuai tema kelompok!',
+                'LOCATION:PT Sarel Sentra Inspira, Kelapa Gading, Jakarta Utara',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'The-Sarel-Gala-2026.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
             showModal(
                 '📅',
-                'Simpan Tanggal Gala',
-                'Acara <strong>The Sarel Gala 2026 (Sarel 10th Anniversary)</strong> dijadwalkan pada <strong>Desember 2026 (17:00 WIB)</strong>.<br><br>Undangan kalender resmi (.ics) akan dikirimkan otomatis setelah konfirmasi venue final!'
-            );
-        }
-
-        function openMapModal() {
-            showModal(
-                '📍',
-                'Lokasi Venue (TBA)',
-                'Lokasi acara <strong>The Sarel Gala 2026</strong> sedang dalam tahap finalisasi survei panitia.<br><br>Tautan navigasi Google Maps & informasi akses parkir akan diperbarui di halaman ini segera.'
+                'Jadwal Tersimpan!',
+                'File kalender <strong>The-Sarel-Gala-2026.ics</strong> untuk <strong>Selasa, 22 Desember 2026 (17:00 WIB)</strong> di <strong>PT Sarel Sentra Inspira</strong> telah berhasil diunduh.<br><br>Silakan buka file tersebut untuk menambahkannya ke aplikasi kalender Anda.'
             );
         }
 
