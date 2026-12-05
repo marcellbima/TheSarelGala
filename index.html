@@ -92,6 +92,17 @@
             animation: spinSlow 9s linear infinite;
         }
 
+        /* Custom Dark-Gold Luxury Map Filter */
+        .gala-map-dark-gold {
+            filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(105%) saturate(85%) sepia(18%);
+            transition: filter 0.45s ease;
+        }
+
+        .gala-map-standard {
+            filter: none;
+            transition: filter 0.45s ease;
+        }
+
         /* Envelope Cover Transition */
         #cover-screen {
             transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
@@ -290,16 +301,49 @@
                     <p class="text-xs text-ivory/70 mt-1">Kelapa Gading, Jakarta Utara — Lokasi perayaan 10th Anniversary Sarel Sentra Inspira.</p>
                 </div>
 
-                <!-- Embedded Google Maps -->
-                <div class="w-full h-56 rounded-2xl border border-gold/30 overflow-hidden mb-5 shadow-inner bg-velvet">
+                <!-- Custom Dark-Gold Luxury Embedded Google Maps -->
+                <div class="relative w-full h-64 rounded-2xl border border-gold/50 overflow-hidden mb-5 shadow-[0_10px_30px_-5px_rgba(212,175,55,0.25)] bg-velvet group">
+                    <!-- Google Maps Iframe with Dark-Gold Theme Filter -->
                     <iframe
+                        id="gala-map-iframe"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.8891118884653!2d106.89388040000001!3d-6.1455931999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5fdd4403c83%3A0x4ebe4be6eebd3c10!2sPT%20Sarel%20Sentra%20Inspira!5e0!3m2!1sen!2sid!4v1796463191548!5m2!1sen!2sid"
-                        class="w-full h-full border-0"
+                        class="w-full h-full border-0 gala-map-dark-gold"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="strict-origin-when-cross-origin"
                         title="Peta Lokasi PT Sarel Sentra Inspira">
                     </iframe>
+
+                    <!-- Subtle Inner Gold Vignette Frame -->
+                    <div class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-gold/40 shadow-[inset_0_0_24px_rgba(13,13,18,0.65)]"></div>
+
+                    <!-- Decorative Gold Corner Brackets -->
+                    <span class="pointer-events-none absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-gold/80 rounded-tl-md"></span>
+                    <span class="pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-gold/80 rounded-tr-md"></span>
+                    <span class="pointer-events-none absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-gold/80 rounded-bl-md"></span>
+                    <span class="pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-gold/80 rounded-br-md"></span>
+
+                    <!-- Map Style Toggle Button (Dark Gold vs Original) -->
+                    <button
+                        type="button"
+                        id="map-theme-toggle"
+                        onclick="toggleMapTheme()"
+                        class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-velvet/90 hover:bg-crimsonDark border border-gold/60 text-goldLight text-[10px] font-semibold tracking-wider uppercase shadow-lg backdrop-blur-md flex items-center gap-1.5 transition cursor-pointer">
+                        <span id="map-theme-dot" class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        <span id="map-theme-label">Mode Peta Asli</span>
+                    </button>
+
+                    <!-- Floating VIP Venue Badge Overlay -->
+                    <div class="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between px-3 py-2 rounded-xl bg-velvet/90 border border-gold/45 backdrop-blur-md shadow-lg">
+                        <div class="flex items-center gap-2 text-left">
+                            <span class="w-2 h-2 rounded-full bg-crimson ring-2 ring-gold animate-pulse shrink-0"></span>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest text-gold font-bold leading-none">VIP Gala Venue</p>
+                                <p class="text-[11px] text-ivory font-medium mt-0.5 truncate">PT Sarel Sentra Inspira • Kelapa Gading</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-serif italic text-goldLight shrink-0 ml-2">S10</span>
+                    </div>
                 </div>
 
                 <a href="https://maps.google.com/?q=PT+Sarel+Sentra+Inspira" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-crimson hover:bg-crimsonDark border border-gold/40 text-ivory text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer">
@@ -754,6 +798,29 @@
             const modal = document.getElementById('custom-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+        }
+
+        // Toggle between Custom Dark-Gold Map Theme and Standard Map Colors
+        let isDarkGoldMap = true;
+        function toggleMapTheme() {
+            const iframe = document.getElementById('gala-map-iframe');
+            const label = document.getElementById('map-theme-label');
+            const dot = document.getElementById('map-theme-dot');
+
+            isDarkGoldMap = !isDarkGoldMap;
+            if (isDarkGoldMap) {
+                iframe.classList.remove('gala-map-standard');
+                iframe.classList.add('gala-map-dark-gold');
+                label.textContent = 'Mode Peta Asli';
+                dot.classList.remove('bg-emerald-400');
+                dot.classList.add('bg-gold');
+            } else {
+                iframe.classList.remove('gala-map-dark-gold');
+                iframe.classList.add('gala-map-standard');
+                label.textContent = 'Mode Gelap Emas';
+                dot.classList.remove('bg-gold');
+                dot.classList.add('bg-emerald-400');
+            }
         }
 
         function saveToCalendar() {
