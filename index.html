@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sarel Gala 2026 — Sarel 10th Anniversary Invitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        velvet: '#0D0D12',
+                        velvetLight: '#16161F',
+                        gold: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        goldDark: '#996515',
+                        crimson: '#9B111E',
+                        crimsonDark: '#5C0710',
+                        ivory: '#FAF8F5',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Shimmer & Luxury Styling */
+        body {
+            background-color: #07070A;
+            color: #FAF8F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 45%, #B38728 70%, #FBF5B7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 10px 35px -10px rgba(212, 175, 55, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(22, 22, 31, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .red-carpet-glow {
+            background: radial-gradient(circle at top center, rgba(155, 17, 30, 0.32) 0%, rgba(13, 13, 18, 0) 65%);
+        }
+
+        @keyframes shimmerMove {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .btn-gold-shimmer {
+            background: linear-gradient(110deg, #996515 10%, #D4AF37 30%, #FFF3B8 50%, #D4AF37 70%, #996515 90%);
+            background-size: 200% auto;
+            animation: shimmerMove 4s linear infinite;
+            color: #0D0D12;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-spin-slow {
+            animation: spinSlow 9s linear infinite;
+        }
+
+        /* Envelope Cover Transition */
+        #cover-screen {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+        #cover-screen.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar for sleek mobile frame */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5C4918;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-velvet">
+
+    <!-- Desktop Ambient Backdrop -->
+    <div class="fixed inset-0 pointer-events-none z-0 hidden md:flex items-center justify-center overflow-hidden">
+        <div class="w-[650px] h-[650px] rounded-full bg-crimson/10 blur-[130px] -translate-x-48"></div>
+        <div class="w-[650px] h-[650px] rounded-full bg-gold/10 blur-[130px] translate-x-48"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. COVER / ENVELOPE SCREEN (HALAMAN SAMPUL) -->
+    <!-- ========================================== -->
+    <div id="cover-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-velvet">
+        <div class="relative w-full max-w-[480px] h-full sm:h-[94vh] sm:rounded-3xl overflow-hidden bg-velvet border-x sm:border border-gold/30 shadow-2xl flex flex-col justify-between p-7 text-center red-carpet-glow">
+            
+            <!-- Decorative Corner Ornaments -->
+            <svg class="w-16 h-16 text-gold/40 absolute top-4 left-4" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+            <svg class="w-16 h-16 text-gold/40 absolute top-4 right-4 rotate-90" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+            <svg class="w-16 h-16 text-gold/40 absolute bottom-4 left-4 -rotate-90" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+            <svg class="w-16 h-16 text-gold/40 absolute bottom-4 right-4 rotate-180" viewBox="0 0 100 100" fill="none">
+                <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+
+            <!-- Top Header -->
+            <div class="pt-6 z-10">
+                <p class="text-[11px] uppercase tracking-[0.35em] text-goldLight/80 font-medium">Official VIP Invitation</p>
+                <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <!-- Center Crest & Title -->
+            <div class="my-auto z-10 px-2">
+                <!-- S10 Monogram Crest -->
+                <div class="relative w-28 h-28 mx-auto mb-5 flex items-center justify-center animate-float">
+                    <div class="absolute inset-0 rounded-full border border-gold/40 rotate-45"></div>
+                    <div class="absolute inset-1.5 rounded-full border border-dashed border-gold/60"></div>
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-b from-crimsonDark/80 to-velvet border border-gold flex flex-col items-center justify-center shadow-lg">
+                        <span class="font-serif text-3xl font-bold gold-text-gradient leading-none">S10</span>
+                        <span class="text-[9px] uppercase tracking-[0.25em] text-goldLight mt-1">10th Anniv</span>
+                    </div>
+                </div>
+
+                <p class="font-cormorant italic text-xl text-goldLight/90 mb-1">A Decade of Excellence & Glamour</p>
+                <h1 class="font-serif text-4xl sm:text-[42px] font-bold tracking-wide gold-text-gradient leading-tight">
+                    THE SAREL<br>GALA 2026
+                </h1>
+                <p class="text-xs uppercase tracking-[0.25em] text-ivory/75 mt-3">
+                    Sarel Sentra Inspira • 10th Anniversary
+                </p>
+            </div>
+
+            <!-- Guest Name Card & Open Button -->
+            <div class="pb-6 z-10">
+                <div class="glass-card rounded-2xl p-4 mb-5 max-w-xs mx-auto">
+                    <p class="text-[11px] text-ivory/70 tracking-wider uppercase mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                    <p id="guest-name-display" class="font-serif text-lg font-semibold text-goldLight tracking-wide">
+                        Sarel Family & VIP Guest
+                    </p>
+                    <p class="text-[10px] text-ivory/50 mt-1 italic">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+                </div>
+
+                <button id="open-invitation-btn" onclick="openInvitation()" class="btn-gold-shimmer w-full max-w-xs mx-auto py-3.5 px-6 rounded-full font-semibold text-sm tracking-wider uppercase shadow-xl flex items-center justify-center gap-2.5 transition-transform active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Buka Undangan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN INVITATION CONTAINER (MOBILE-FIRST CARD) -->
+    <!-- ========================================== -->
+    <main id="main-content" class="relative z-10 w-full max-w-[480px] mx-auto bg-velvet min-h-screen sm:my-4 sm:rounded-3xl sm:border sm:border-gold/30 shadow-2xl overflow-hidden pb-28">
+
+        <!-- ========================================== -->
+        <!-- 2. HERO & COUNTDOWN SECTION                -->
+        <!-- ========================================== -->
+        <section id="section-home" class="relative pt-12 pb-10 px-6 text-center red-carpet-glow border-b border-gold/20">
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-crimson/25 border border-crimson/60 text-goldLight text-[11px] uppercase tracking-[0.2em] mb-5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-ping"></span>
+                <span>Red Carpet Gala Night</span>
+            </div>
+
+            <p class="font-cormorant italic text-xl text-goldLight">Celebrating 10 Years Together</p>
+            <h2 class="font-serif text-4xl font-bold gold-text-gradient mt-1 tracking-wide">
+                THE SAREL GALA 2026
+            </h2>
+            <p class="text-xs text-ivory/75 max-w-xs mx-auto mt-3 leading-relaxed">
+                Dengan penuh rasa syukur dan kebanggaan atas 10 tahun perjalanan <strong class="text-goldLight">Sarel Sentra Inspira</strong>, kami mengundang Anda untuk hadir dalam malam perayaan penuh kemewahan dan kebersamaan.
+            </p>
+
+            <!-- Tentative Date Notice -->
+            <div class="mt-6 inline-block px-4 py-1.5 rounded-xl bg-gold/10 border border-gold/30">
+                <p class="text-xs font-semibold text-goldLight tracking-wide">Sabtu, 26 Desember 2026</p>
+                <p class="text-[10px] text-ivory/60 italic mt-0.5">*Tanggal & lokasi final akan segera dikonfirmasi</p>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="mt-6">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-ivory/60 mb-3">Menuju Malam Puncak</p>
+                <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+                    <div class="glass-card rounded-2xl py-3 px-2">
+                        <span id="cd-days" class="block font-serif text-2xl font-bold text-gold">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-ivory/70">Hari</span>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3 px-2">
+                        <span id="cd-hours" class="block font-serif text-2xl font-bold text-gold">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-ivory/70">Jam</span>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3 px-2">
+                        <span id="cd-minutes" class="block font-serif text-2xl font-bold text-gold">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-ivory/70">Menit</span>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3 px-2">
+                        <span id="cd-seconds" class="block font-serif text-2xl font-bold text-gold">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-ivory/70">Detik</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save to Calendar Button -->
+            <button onclick="saveToCalendar()" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/50 bg-velvetLight hover:bg-gold/15 text-goldLight text-xs font-medium tracking-wider uppercase transition cursor-pointer">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>Simpan ke Kalender</span>
+            </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. VENUE & LOCATION CARD (WAKTU & LOKASI)  -->
+        <!-- ========================================== -->
+        <section id="section-event" class="py-10 px-6 border-b border-gold/20">
+            <div class="text-center mb-6">
+                <p class="font-cormorant italic text-lg text-gold">Save The Date</p>
+                <h3 class="font-serif text-2xl font-bold text-ivory tracking-wide">Waktu & Lokasi Acara</h3>
+                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 text-center relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-crimson/20 border border-gold/30 flex items-center justify-center mx-auto mb-4 text-gold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+
+                <h4 class="font-serif text-xl font-bold text-goldLight">Gala Dinner & Awarding Night</h4>
+                
+                <div class="my-4 py-4 border-y border-gold/15 space-y-2">
+                    <p class="text-sm font-semibold text-ivory">Sabtu, 26 Desember 2026 <span class="text-xs font-normal text-gold">(TBA)</span></p>
+                    <p class="text-xs text-ivory/80 flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Pukul 17:00 WIB — Selesai (Open Gate 16:30 WIB)</span>
+                    </p>
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-sm font-semibold text-goldLight">Grand Ballroom / Venue TBA</p>
+                    <p class="text-xs text-ivory/70 mt-1">Jakarta — Lokasi detail & akses parkir VIP akan diperbarui setelah survei lokasi final.</p>
+                </div>
+
+                <button onclick="openMapModal()" class="w-full py-3 px-4 rounded-xl bg-crimson hover:bg-crimsonDark border border-gold/40 text-ivory text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer">
+                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                    </svg>
+                    <span>Lihat Lokasi / Google Maps</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. MANDATORY DRESS CODE & GROUP THEMES     -->
+        <!-- ========================================== -->
+        <section id="section-dresscode" class="py-10 px-6 border-b border-gold/20 bg-gradient-to-b from-velvet via-crimsonDark/10 to-velvet">
+            <div class="text-center mb-6">
+                <p class="font-cormorant italic text-lg text-gold">Red Carpet Etiquette</p>
+                <h3 class="font-serif text-2xl font-bold text-ivory tracking-wide">Dress Code & Tema Kelompok</h3>
+                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <!-- Mandatory Notice Banner -->
+            <div class="rounded-2xl p-4 bg-crimson/25 border-2 border-gold/60 mb-6 relative overflow-hidden">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold text-velvet flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                        !
+                    </div>
+                    <div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-gold text-velvet text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                            Wajib Dipatuhi Seluruh Tamu
+                        </span>
+                        <h4 class="font-serif text-base font-bold text-ivory">GALA GLAMOUR / RED CARPET ATTIRE</h4>
+                        <p class="text-xs text-ivory/80 mt-1 leading-relaxed">
+                            Seluruh tamu wajib mengenakan busana terbaik bertema <strong>Gala / Red Carpet</strong> yang dipadukan dengan sentuhan ikonik dari salah satu <strong>3 Tema Kelompok</strong> di bawah ini (Pembagian kelompok diacak per lantai). Tersedia penghargaan <strong>Best Costume Award</strong>!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Iconic Group Themes Cards -->
+            <div class="space-y-3.5">
+                <!-- Theme 1: The Devil Wears Prada -->
+                <div onclick="selectThemePreview(0)" class="glass-card rounded-2xl p-4 hover:border-gold transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-crimson to-velvet border border-gold/40 flex items-center justify-center text-xl shadow-md">
+                                👠
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Theme 01 • High Fashion</span>
+                                <h5 class="font-serif text-lg font-bold text-ivory group-hover:text-goldLight transition">The Devil Wears Prada</h5>
+                                <p class="text-xs text-ivory/70 mt-0.5">Runway Chic, Editorial Couture, Bold Statement & Designer Vibes.</p>
+                            </div>
+                        </div>
+                        <span class="text-gold/60 group-hover:text-gold text-xs">Detail ›</span>
+                    </div>
+                </div>
+
+                <!-- Theme 2: Toy Story -->
+                <div onclick="selectThemePreview(1)" class="glass-card rounded-2xl p-4 hover:border-gold transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-600/60 to-velvet border border-gold/40 flex items-center justify-center text-xl shadow-md">
+                                🚀
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Theme 02 • Playful Classic</span>
+                                <h5 class="font-serif text-lg font-bold text-ivory group-hover:text-goldLight transition">Toy Story</h5>
+                                <p class="text-xs text-ivory/70 mt-0.5">Nostalgic Pop, Iconic Character Flair (Woody, Buzz, Jessie) versi Gala!</p>
+                            </div>
+                        </div>
+                        <span class="text-gold/60 group-hover:text-gold text-xs">Detail ›</span>
+                    </div>
+                </div>
+
+                <!-- Theme 3: Jumanji -->
+                <div onclick="selectThemePreview(2)" class="glass-card rounded-2xl p-4 hover:border-gold transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-800/70 to-velvet border border-gold/40 flex items-center justify-center text-xl shadow-md">
+                                🌿
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">Theme 03 • Safari Glamour</span>
+                                <h5 class="font-serif text-lg font-bold text-ivory group-hover:text-goldLight transition">Jumanji</h5>
+                                <p class="text-xs text-ivory/70 mt-0.5">Adventurous Jungle Explorer Chic, Earthy Gold & Exotic Elegance.</p>
+                            </div>
+                        </div>
+                        <span class="text-gold/60 group-hover:text-gold text-xs">Detail ›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Randomize Group Note -->
+            <p class="text-center text-[11px] text-ivory/60 mt-4">
+                *Pembagian kelompok dilakukan secara <strong class="text-goldLight">Randomize per lantai</strong> oleh panitia.
+            </p>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. PERFORMANCE & EVENT RUNDOWN             -->
+        <!-- ========================================== -->
+        <section id="section-rundown" class="py-10 px-6 border-b border-gold/20">
+            <div class="text-center mb-6">
+                <p class="font-cormorant italic text-lg text-gold">The Night's Spotlight</p>
+                <h3 class="font-serif text-2xl font-bold text-ivory tracking-wide">Performance & Susunan Acara</h3>
+                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <!-- Special Performance Highlight Box -->
+            <div class="rounded-2xl p-5 bg-gradient-to-br from-velvetLight to-crimsonDark/30 border border-gold/40 mb-8 text-center shadow-lg">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-[10px] uppercase tracking-[0.2em] mb-2">
+                    Special Group Challenge
+                </span>
+                <h4 class="font-serif text-xl font-bold text-goldLight">Dance Flashmob & The Runway</h4>
+                <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                    Setiap kelompok wajib mempersiapkan penampilan terbaik untuk <strong class="text-ivory">The Runway (Fashion Show)</strong> di red carpet serta <strong class="text-goldLight">Dance Flashmob Performance</strong> di panggung utama!
+                </p>
+            </div>
+
+            <!-- Wedding-Style Vertical Timeline Rundown -->
+            <div class="relative pl-6 border-l border-gold/35 space-y-6 ml-2">
+                <!-- Item 1 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">17:00 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Opening by MC & Red Carpet Arrival</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Penyambutan tamu VIP dan pembukaan malam puncak 10th Anniversary.</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-crimson border border-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">HIGHLIGHT 01</span>
+                    <h5 class="font-serif text-base font-bold text-goldLight">The Runway (Fashion Show Kelompok)</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Parade kostum gala terbaik dari perwakilan setiap kelompok di atas red carpet.</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/60 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">CEREMONIAL</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Opening Remarks by CL & Sarel Journey</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Sambutan perayaan satu dekade Sarel Sentra Inspira.</p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/60 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">INTERACTIVE GAMES</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Games Session: Sedot Kata & Spidol Dangdut</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Keseruan adu kekompakan antar tim memperebutkan poin kelompok.</p>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/60 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">DINNER</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Free Session & The Gala Dinner</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Jamuan makan malam mewah dan sesi ramah tamah.</p>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-crimson border border-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">HIGHLIGHT 02</span>
+                    <h5 class="font-serif text-base font-bold text-goldLight">Performance by Each Group (Dance Flashmob)</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Aksi panggung Dance Flashmob spektakuler dari seluruh kelompok.</p>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">AWARDING & PRIZES</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Awarding Night, Doorprize & Tukar Kado</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Penghargaan Internal, External, Best Costume Award, Doorprize & sesi Tukar Kado.</p>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/60 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">FINALE & AFTER PARTY</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Foto Bersama, DJ OONG & Karaoke by Arya</h5>
+                    <p class="text-xs text-ivory/65 mt-0.5">Sesi foto keluarga besar Sarel dilanjutkan After Party bersama DJ OONG dan Karaoke.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. RSVP & WISHES / UCAPAN 10TH ANNIVERSARY -->
+        <!-- ========================================== -->
+        <section id="section-rsvp" class="py-10 px-6">
+            <div class="text-center mb-6">
+                <p class="font-cormorant italic text-lg text-gold">Confirmation & Wishes</p>
+                <h3 class="font-serif text-2xl font-bold text-ivory tracking-wide">RSVP & Ucapan Anniversary</h3>
+                <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <!-- RSVP Form -->
+            <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="glass-card rounded-3xl p-5 space-y-4 mb-8">
+                <div>
+                    <label class="block text-xs text-goldLight font-medium mb-1">Nama Lengkap *</label>
+                    <input type="text" id="rsvp-name" required placeholder="Masukkan nama Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/30 text-sm text-ivory placeholder-ivory/35 focus:outline-none focus:border-gold">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-goldLight font-medium mb-1">Kategori / Divisi</label>
+                        <select id="rsvp-category" class="w-full px-3 py-2.5 rounded-xl bg-velvet border border-gold/30 text-xs text-ivory focus:outline-none focus:border-gold">
+                            <option value="Internal Sarel">Internal Sarel</option>
+                            <option value="External / Partner">External / Partner</option>
+                            <option value="VIP Guest">VIP Guest</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-goldLight font-medium mb-1">Konfirmasi Hadir</label>
+                        <select id="rsvp-status" class="w-full px-3 py-2.5 rounded-xl bg-velvet border border-gold/30 text-xs text-ivory focus:outline-none focus:border-gold">
+                            <option value="Hadir">Hadir & Siap Gala!</option>
+                            <option value="Berhalangan">Maaf, Berhalangan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-goldLight font-medium mb-1">Kesiapan Dress Code & Flashmob</label>
+                    <input type="text" id="rsvp-note" placeholder="Contoh: Siap tampil maksimal & bawa kado tukar kado!" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/30 text-xs text-ivory placeholder-ivory/35 focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-goldLight font-medium mb-1">Ucapan & Doa untuk 10 Tahun Sarel *</label>
+                    <textarea id="rsvp-wish" rows="3" required placeholder="Tuliskan harapan terbaik untuk Sarel Sentra Inspira..." class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/30 text-xs text-ivory placeholder-ivory/35 focus:outline-none focus:border-gold"></textarea>
+                </div>
+
+                <button type="submit" class="btn-gold-shimmer w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg cursor-pointer transition active:scale-95">
+                    Kirim Konfirmasi & Ucapan
+                </button>
+            </form>
+
+            <!-- Wishes Wall (Wedding Guestbook Style) -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-serif text-base font-bold text-goldLight">Wishes & Prayers</h4>
+                    <span id="wishes-count" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">3 Ucapan</span>
+                </div>
+
+                <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                    <!-- Pre-populated celebratory messages -->
+                    <div class="glass-card rounded-2xl p-3.5">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Arya & Tim Panitia</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hadir</span>
+                        </div>
+                        <p class="text-[10px] text-ivory/50 mb-1.5">Internal Sarel • Siap Karaoke & After Party!</p>
+                        <p class="text-xs text-ivory/85 leading-relaxed">Selamat 10 Tahun Sarel Sentra Inspira! Semoga makin solid, sukses terus, dan siap guncang panggung Dance Flashmob!</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-3.5">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Sarah Wijaya</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hadir</span>
+                        </div>
+                        <p class="text-[10px] text-ivory/50 mb-1.5">Internal Sarel • The Devil Wears Prada ready!</p>
+                        <p class="text-xs text-ivory/85 leading-relaxed">Happy 10th Anniversary Sarel! Bangga menjadi bagian dari perjalanan satu dekade ini. See you on the red carpet!</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-3.5">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Budi Santoso</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hadir</span>
+                        </div>
+                        <p class="text-[10px] text-ivory/50 mb-1.5">External / Partner • Gala Attire Ready</p>
+                        <p class="text-xs text-ivory/85 leading-relaxed">Sukses selalu untuk Sarel di usia ke-10 tahun. Terus menginspirasi dan berinovasi!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-12 pt-6 border-t border-gold/20 text-center">
+                <p class="font-serif text-lg font-bold gold-text-gradient">THE SAREL GALA 2026</p>
+                <p class="text-[11px] text-ivory/60 mt-1">10th Anniversary • Sarel Sentra Inspira</p>
+                <p class="text-[10px] text-ivory/40 mt-3">Crafted with pride by Sarel 10th Anniv Committee</p>
+            </footer>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- FLOATING AUDIO TOGGLE & BOTTOM NAV BAR     -->
+    <!-- ========================================== -->
+    <!-- Floating Music Button -->
+    <button id="music-toggle-btn" onclick="toggleAudio()" title="Putar / Hentikan Musik Gala" class="fixed bottom-20 right-4 sm:right-[calc(50%-220px)] z-40 w-11 h-11 rounded-full bg-velvetLight border border-gold/60 shadow-xl flex items-center justify-center text-gold cursor-pointer hover:scale-105 transition">
+        <svg id="music-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+        </svg>
+    </button>
+
+    <!-- Bottom Wedding-Style Navigation Bar -->
+    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[440px] rounded-full bg-velvetLight/95 backdrop-blur-md border border-gold/40 shadow-2xl px-2 py-2 flex items-center justify-around">
+        <a href="#section-home" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span class="text-[10px]">Sampul</span>
+        </a>
+        <a href="#section-event" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span class="text-[10px]">Acara</span>
+        </a>
+        <a href="#section-dresscode" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            <span class="text-[10px]">Dress Code</span>
+        </a>
+        <a href="#section-rundown" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-[10px]">Rundown</span>
+        </a>
+        <a href="#section-rsvp" class="flex flex-col items-center text-ivory/75 hover:text-gold transition px-2 py-1">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span class="text-[10px]">RSVP</span>
+        </a>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- CUSTOM MODAL / MESSAGE BOX (NO ALERT())    -->
+    <!-- ========================================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-5">
+        <div class="w-full max-w-sm rounded-3xl bg-velvetLight border border-gold/50 p-6 text-center shadow-2xl">
+            <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 text-gold flex items-center justify-center mx-auto mb-3 text-xl">
+                ✨
+            </div>
+            <h4 id="modal-title" class="font-serif text-xl font-bold text-goldLight">Informasi Acara</h4>
+            <p id="modal-body" class="text-xs text-ivory/80 mt-2 leading-relaxed"></p>
+            <button onclick="closeModal()" class="mt-5 w-full py-2.5 rounded-xl bg-gold text-velvet font-bold text-xs uppercase tracking-wider cursor-pointer">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Parse Guest Name from URL Query Param (?to=Nama+Tamu)
+        function initGuestName() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const guestName = params.get('to');
+                if (guestName && guestName.trim() !== '') {
+                    const cleanName = guestName.trim();
+                    document.getElementById('guest-name-display').textContent = cleanName;
+                    const rsvpInput = document.getElementById('rsvp-name');
+                    if (rsvpInput) rsvpInput.value = cleanName;
+                }
+            } catch (e) {
+                console.error("Error parsing URL query:", e);
+            }
+        }
+
+        // 2. Web Audio API Ambient Gala Chime Synthesizer (No external MP3 URLs needed)
+        let audioCtx = null;
+        let isPlaying = false;
+        let chimeInterval = null;
+
+        function playSoftGalaChord() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            // Elegant warm major 9th arpeggio notes (C4, E4, G4, B4, D5)
+            const notes = [261.63, 329.63, 392.00, 493.88, 587.33];
+            const now = audioCtx.currentTime;
+
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.35);
+
+                gain.gain.setValueAtTime(0.0001, now + idx * 0.35);
+                gain.gain.exponentialRampToValueAtTime(0.035, now + idx * 0.35 + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.35 + 2.4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now + idx * 0.35);
+                osc.stop(now + idx * 0.35 + 2.5);
+            });
+        }
+
+        function toggleAudio() {
+            const btn = document.getElementById('music-toggle-btn');
+            const icon = document.getElementById('music-icon');
+
+            if (!isPlaying) {
+                isPlaying = true;
+                playSoftGalaChord();
+                chimeInterval = setInterval(playSoftGalaChord, 5200);
+                icon.classList.add('animate-spin-slow');
+                btn.classList.add('ring-2', 'ring-gold');
+            } else {
+                isPlaying = false;
+                clearInterval(chimeInterval);
+                icon.classList.remove('animate-spin-slow');
+                btn.classList.remove('ring-2', 'ring-gold');
+            }
+        }
+
+        // 3. Open Envelope Cover Screen
+        function openInvitation() {
+            const cover = document.getElementById('cover-screen');
+            cover.classList.add('opened');
+            if (!isPlaying) {
+                toggleAudio();
+            }
+        }
+
+        // 4. Countdown Timer to December 26, 2026 17:00 WIB
+        const targetDate = new Date('2026-12-26T17:00:00+07:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // 5. Custom Modal Helpers
+        function showModal(icon, title, body) {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = body;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveToCalendar() {
+            showModal(
+                '📅',
+                'Simpan Tanggal Gala',
+                'Acara <strong>The Sarel Gala 2026 (Sarel 10th Anniversary)</strong> dijadwalkan pada <strong>Desember 2026 (17:00 WIB)</strong>.<br><br>Undangan kalender resmi (.ics) akan dikirimkan otomatis setelah konfirmasi venue final!'
+            );
+        }
+
+        function openMapModal() {
+            showModal(
+                '📍',
+                'Lokasi Venue (TBA)',
+                'Lokasi acara <strong>The Sarel Gala 2026</strong> sedang dalam tahap finalisasi survei panitia.<br><br>Tautan navigasi Google Maps & informasi akses parkir akan diperbarui di halaman ini segera.'
+            );
+        }
+
+        function selectThemePreview(index) {
+            const themes = [
+                {
+                    icon: '👠',
+                    title: 'The Devil Wears Prada',
+                    desc: '<strong>Inspirasi Gaya:</strong> Suit tailoring tajam, gaun malam monokrom dengan aksen merah/emas, kacamata hitam ikonik, syal sutra, dan attitude ala majalah mode Runway!'
+                },
+                {
+                    icon: '🚀',
+                    title: 'Toy Story (Gala Edition)',
+                    desc: '<strong>Inspirasi Gaya:</strong> Sentuhan elemen ikonik Woody, Buzz Lightyear, atau Jessie yang dikemas mewah dalam balutan jas formal, cocktail dress, atau aksesoris elegan.'
+                },
+                {
+                    icon: '🌿',
+                    title: 'Jumanji (Safari Glamour)',
+                    desc: '<strong>Inspirasi Gaya:</strong> Perpaduan busana Gala berwarna emerald, olive, khaki, dan emas dengan sentuhan petualang eksotis yang berkelas di atas red carpet.'
+                }
+            ];
+            const selected = themes[index];
+            showModal(selected.icon, selected.title, selected.desc);
+        }
+
+        // 6. Handle RSVP & Add to Wishes Wall
+        let wishCounter = 3;
+        function handleRsvpSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const category = document.getElementById('rsvp-category').value;
+            const status = document.getElementById('rsvp-status').value;
+            const note = document.getElementById('rsvp-note').value.trim();
+            const wish = document.getElementById('rsvp-wish').value.trim();
+
+            if (!name || !wish) return;
+
+            const wishesList = document.getElementById('wishes-list');
+            const badgeClass = status === 'Hadir'
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+
+            const card = document.createElement('div');
+            card.className = 'glass-card rounded-2xl p-3.5 border-gold/50 transition-all';
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-goldLight">${escapeHtml(name)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(status)}</span>
+                </div>
+                <p class="text-[10px] text-ivory/50 mb-1.5">${escapeHtml(category)}${note ? ' • ' + escapeHtml(note) : ''}</p>
+                <p class="text-xs text-ivory/85 leading-relaxed">${escapeHtml(wish)}</p>
+            `;
+
+            wishesList.prepend(card);
+            wishCounter++;
+            document.getElementById('wishes-count').textContent = `${wishCounter} Ucapan`;
+
+            document.getElementById('rsvp-form').reset();
+            showModal('🥂', 'Terima Kasih!', `Konfirmasi kehadiran dan ucapan Anda untuk <strong>The Sarel Gala 2026</strong> telah berhasil tercatat!`);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initGuestName();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
