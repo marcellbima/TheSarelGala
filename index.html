@@ -825,11 +825,12 @@
         ];
 
         function normalizeGuestEntry(item) {
-            if (typeof item === 'string') return { code: '', name: item.trim(), category: '', tim: '' };
+            if (typeof item === 'string') return { code: '', name: item.trim(), category: '', group: '', tim: '' };
             return {
                 code: (item && item.code ? String(item.code) : '').trim(),
                 name: (item && item.name ? String(item.name) : '').trim(),
                 category: (item && item.category ? String(item.category) : '').trim(),
+                group: (item && item.group ? String(item.group) : '').trim(),
                 tim: (item && item.tim ? String(item.tim) : '').trim()
             };
         }
@@ -1324,12 +1325,13 @@
 
                 const matchedGuest = findExactGuest(name);
                 const guestCode = matchedGuest ? matchedGuest.code : '';
+                const guestGroup = matchedGuest ? matchedGuest.group : '';
 
                 document.getElementById('rsvp-form').reset();
-                const waMsg = buildWhatsAppMessage(name, category, status, note, wish, guestCode);
+                const waMsg = buildWhatsAppMessage(name, category, status, note, wish, guestCode, guestGroup);
 
                 if (status === 'Hadir' && guestCode) {
-                    window.showTicketModal({ code: guestCode, name: name, category: category }, waMsg);
+                    window.showTicketModal({ code: guestCode, name: name, category: category, group: guestGroup }, waMsg);
                 } else {
                     openWhatsAppConfirmation(name, category, status, note, wish, guestCode);
                     window.showModal(
@@ -1346,7 +1348,54 @@
         let activeTicketGuest = null;
         let activeTicketMessage = '';
 
-        function buildWhatsAppMessage(name, category, status, note, wish, guestCode) {
+        const GROUP_OUTFIT_THUMBS = {
+            'The Devil Wears Prada': {
+                label: 'Formal & Elegan',
+                imgs: [
+                    { who: 'Pria', url: 'https://i.etsystatic.com/65563707/r/il/1db253/8077335982/il_fullxfull.8077335982_ma05.jpg' },
+                    { who: 'Pria', url: 'https://thenobledandy.com/media/outfits/classic-black-tie-black-tuxedo-outfit-v2.jpg' },
+                    { who: 'Wanita', url: 'https://deesseblanchefashion.com/cdn/shop/files/jaya-gown-black-2.jpg?v=1770495443&width=1946' },
+                    { who: 'Wanita', url: 'https://i.etsystatic.com/26357678/r/il/7c4bc2/6828187670/il_1080xN.6828187670_8y94.jpg' }
+                ]
+            },
+            'Toy Story': {
+                label: 'Vibrant & Colourful',
+                imgs: [
+                    { who: 'Pria', url: 'https://thenobledandy.com/media/outfits/light-blue-blazer-white-shirt-navy-chinos-white-sneakers-outfit.jpg' },
+                    { who: 'Pria', url: 'https://dqp736wsu6w3m.cloudfront.net/s3bucket/w1000/looks/4266/misted-yellow-double-breasted-suit-for-men.jpg' },
+                    { who: 'Wanita', url: 'https://i.etsystatic.com/58198661/r/il/982d90/8187799763/il_fullxfull.8187799763_tuas.jpg' },
+                    { who: 'Wanita', url: 'https://i.etsystatic.com/7799304/r/il/67065e/2058198046/il_1080xN.2058198046_ipgr.jpg' }
+                ]
+            },
+            'Jumanji': {
+                label: 'Smart Sporty / Safari Chic',
+                imgs: [
+                    { who: 'Pria', url: 'https://happygentleman.com/cdn/shop/files/e11-23-casual-suit-for-men-from-happy-gentleman-beige-jacket-white-trousers_4.jpg?v=1778425483&width=2048' },
+                    { who: 'Pria', url: 'https://i5.walmartimages.com/asr/9760e3ea-ec8c-4cde-92b7-3ba1e31af616.19250ee050f5102931a7648636a1ff65.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF' },
+                    { who: 'Wanita', url: 'https://bambolai.com/wp-content/uploads/2024/09/image00005-1-1440x2160.jpeg' },
+                    { who: 'Wanita', url: 'https://content.asos-media.com/-/media/images/articles/placeholder/asos-ww-safari-jumpsuit-03.jpg?la=en-GB&h=1200&w=870&hash=2BA419B1CFDC3991046800986CC86FE0' }
+                ]
+            }
+        };
+
+        function buildGroupPreviewHtml(groupName) {
+            const info = GROUP_OUTFIT_THUMBS[groupName];
+            if (!info) return '';
+            const thumbs = info.imgs.map(item =>
+                `<div class="relative rounded-lg overflow-hidden border border-gold/30 aspect-[3/4] bg-velvetLight">` +
+                `<img src="${item.url}" alt="${escapeHtml(item.who)}" loading="lazy" class="w-full h-full object-cover object-top">` +
+                `<span class="absolute bottom-0.5 left-0.5 px-1 py-0.5 rounded bg-black/75 text-[8px] text-goldLight font-medium">${escapeHtml(item.who)}</span>` +
+                `</div>`
+            ).join('');
+            return `
+                <div class="mt-2.5 pt-2.5 border-t border-gold/20 text-left">
+                    <p class="text-[10px] text-goldLight font-semibold mb-1.5 text-center">Contoh Kostum ${escapeHtml(groupName)} (${escapeHtml(info.label)})</p>
+                    <div class="grid grid-cols-4 gap-1.5">${thumbs}</div>
+                </div>
+            `;
+        }
+
+        function buildWhatsAppMessage(name, category, status, note, wish, guestCode, guestGroup) {
             const hadir = status === 'Hadir';
             const lines = [
                 '*Konfirmasi Kehadiran - The Sarel Gala 2026*',
@@ -1356,7 +1405,11 @@
                 'Kehadiran: ' + (hadir ? 'Hadir' : 'Berhalangan'),
             ];
             if (guestCode) lines.push('Kode Absen: ' + guestCode);
-            if (currentTeam !== null) lines.push('Tim: ' + GALA_THEMES[currentTeam].title);
+            if (guestGroup) {
+                lines.push('Kelompok: ' + guestGroup);
+            } else if (currentTeam !== null) {
+                lines.push('Kelompok: ' + GALA_THEMES[currentTeam].title);
+            }
             if (note) lines.push('Dress code & flashmob: ' + note);
             lines.push('', 'Ucapan: ' + wish);
             if (hadir && guestCode && window.location.href && window.location.href.startsWith('http')) {
@@ -1425,8 +1478,14 @@
             ctx.fillText(gName, 360, 276);
 
             ctx.fillStyle = '#D4AF37';
-            ctx.font = 'bold 22px monospace';
-            ctx.fillText(`${activeTicketGuest.code}  •  ${activeTicketGuest.category || 'Tamu Undangan'}`, 360, 318);
+            ctx.font = 'bold 20px monospace';
+            ctx.fillText(`${activeTicketGuest.code}  •  ${activeTicketGuest.category || 'Tamu Undangan'}`, 360, 312);
+
+            if (activeTicketGuest.group) {
+                ctx.fillStyle = '#F3E5AB';
+                ctx.font = 'bold 20px sans-serif';
+                ctx.fillText(`Kelompok: ${activeTicketGuest.group}`, 360, 342);
+            }
 
             const boxX = 180, boxY = 356, boxS = 360, r = 24;
             ctx.fillStyle = '#FFFFFF';
@@ -1485,10 +1544,12 @@
                         <span>•</span>
                         <span>${escapeHtml(guest.category || 'Tamu Undangan')}</span>
                     </div>
+                    ${guest.group ? `<div class="inline-block px-3 py-1 rounded-full bg-crimson/35 border border-gold/40 text-[11px] font-semibold text-goldLight">Kelompok: ${escapeHtml(guest.group)}</div>` : ''}
                     <div class="inline-block bg-white p-2.5 rounded-xl shadow-md mt-1">
                         <div id="rsvp-qr-box"></div>
                     </div>
                     <p class="text-[10px] text-ivory/65">Selasa, 22 Desember 2026 • 15:30 WIB • Lumé Coffee</p>
+                    ${guest.group ? buildGroupPreviewHtml(guest.group) : ''}
                 </div>
                 <div class="space-y-2 mt-3">
                     <button type="button" onclick="window.shareTicketToWhatsApp()" class="btn-gold-shimmer w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow cursor-pointer transition active:scale-95">
