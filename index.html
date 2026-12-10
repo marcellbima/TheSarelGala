@@ -149,6 +149,7 @@
             border-radius: 10px;
         }
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body class="antialiased selection:bg-gold selection:text-velvet">
 
@@ -263,7 +264,7 @@
             <!-- Confirmed Date Badge -->
             <div class="mt-6 inline-block px-5 py-2.5 rounded-2xl bg-gradient-to-r from-crimsonDark/60 via-velvetLight to-crimsonDark/60 border border-gold/45 shadow-lg">
                 <p class="text-sm font-bold text-goldLight tracking-wide">Selasa, 22 Desember 2026</p>
-                <p class="text-[11px] text-ivory/80 mt-0.5">Pukul 17:00 WIB — Selesai</p>
+                <p class="text-[11px] text-ivory/80 mt-0.5">Pukul 15:30 — 21:30 WIB</p>
             </div>
 
             <!-- Live Countdown Timer -->
@@ -324,14 +325,14 @@
                         <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        <span>Pukul 17:00 WIB — Selesai (Open Gate 16:30 WIB)</span>
+                        <span>Pukul 15:30 — 21:30 WIB (Open Registration 15:30 WIB)</span>
                     </p>
                 </div>
 
                 <div class="mb-4">
-                    <p class="text-base font-bold text-goldLight">PT Sarel Sentra Inspira</p>
+                    <p class="text-base font-bold text-goldLight">Lumé Coffee</p>
                     <p class="text-xs text-ivory/75 mt-1 leading-relaxed">
-                        Jl. Boulevard Barat Raya, Kelapa Gading, Jakarta Utara<br>
+                        Jl. KH Abdullah Syafei No.7, Manggarai Selatan, Tebet, Jakarta Selatan<br>
                         Kami nantikan kehadiran Anda untuk menikmati sesi foto <em>Red Carpet</em> dan jamuan istimewa.
                     </p>
                 </div>
@@ -348,8 +349,8 @@
                     <div class="pointer-events-none absolute inset-0 z-10 shadow-[inset_0_0_24px_rgba(13,13,18,0.85)]"></div>
 
                     <iframe 
-                        title="Lokasi PT Sarel Sentra Inspira"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.8891118884653!2d106.89388040000001!3d-6.1455931999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5fdd4403c83%3A0x4ebe4be6eebd3c10!2sPT%20Sarel%20Sentra%20Inspira!5e0!3m2!1sen!2sid!4v1796463191548!5m2!1sen!2sid"
+                        title="Lokasi Lumé Coffee"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.3051427734604!2d106.84692137445255!3d-6.223436293764515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3a817308db5%3A0x88eb1a101759fc5a!2sLum%C3%A9%20Coffee!5e0!3m2!1sen!2sid!4v1796886861680!5m2!1sen!2sid"
                         class="w-full h-full border-0 gala-map-filter"
                         loading="lazy"
                         referrerpolicy="strict-origin-when-cross-origin">
@@ -362,7 +363,7 @@
                     </div>
                 </div>
 
-                <a href="https://maps.google.com/?q=PT+Sarel+Sentra+Inspira" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-crimson hover:bg-crimsonDark border border-gold/50 text-ivory text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition shadow-md">
+                <a href="https://maps.google.com/?q=Lum%C3%A9+Coffee,+Jl.+KH+Abdullah+Syafei+No.7,+Tebet,+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-crimson hover:bg-crimsonDark border border-gold/50 text-ivory text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition shadow-md">
                     <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
                     </svg>
@@ -484,69 +485,117 @@
             </div>
 
             <!-- Wedding-Style Vertical Timeline Rundown -->
-            <div class="relative pl-6 border-l border-gold/40 space-y-6 ml-2">
-                <!-- Item 1 -->
+            <div class="relative pl-6 border-l border-gold/40 space-y-5 ml-2">
+                <!-- 1 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">17:00 WIB</span>
-                    <h5 class="font-serif text-base font-bold text-ivory">Opening by MC & Red Carpet Arrival</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Penyambutan hangat para tamu VIP dan pembukaan meriah malam puncak 10th Anniversary.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">15:30 — 16:00 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Open Registration</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Registrasi tamu undangan dan sesi foto Red Carpet.</p>
                 </div>
 
-                <!-- Item 2 -->
+                <!-- 2 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">16:00 — 16:15 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Perkenalan &amp; Susunan Acara</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Pembukaan oleh MC dan pengantar rangkaian acara malam puncak.</p>
+                </div>
+
+                <!-- 3 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">16:15 — 16:30 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Opening Speech from Cakrajono Lawoto</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Sambutan pembuka perayaan 10th Anniversary Sarel Sentra Inspira.</p>
+                </div>
+
+                <!-- 4 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">16:30 — 16:45 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Opening Speech from Lina Sofiar</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Sambutan inspiratif dan refleksi perjalanan satu dekade Sarel.</p>
+                </div>
+
+                <!-- 5 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-crimson border border-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">HIGHLIGHT 01</span>
-                    <h5 class="font-serif text-base font-bold text-goldLight">The Runway (Fashion Show Kelompok)</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Parade busana gala terbaik dari perwakilan setiap kelompok di atas red carpet.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">16:45 — 17:00 WIB • HIGHLIGHT 01</span>
+                    <h5 class="font-serif text-base font-bold text-goldLight">Fashion Show The Sarel Gala</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Parade busana gala terbaik dari setiap kelompok di atas <em>red carpet</em>.</p>
                 </div>
 
-                <!-- Item 3 -->
+                <!-- 6 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">CEREMONIAL</span>
-                    <h5 class="font-serif text-base font-bold text-ivory">Opening Remarks by CL & Video Sarel Journey</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Sambutan inspiratif dan pemutaran video perjalanan satu dekade Sarel Sentra Inspira.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">17:00 — 17:30 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Games 1: Sedot Kata</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Adu kekompakan dan ketangkasan antar kelompok.</p>
                 </div>
 
-                <!-- Item 4 -->
+                <!-- 7 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">INTERACTIVE GAMES</span>
-                    <h5 class="font-serif text-base font-bold text-ivory">Games Session: Sedot Kata & Spidol Dangdut</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Adu kekompakan penuh tawa antar kelompok memperebutkan gelar juara.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">17:30 — 18:00 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Games 2: Spidol Dangdut (Spidut)</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Permainan seru penuh tawa memperebutkan poin kelompok.</p>
                 </div>
 
-                <!-- Item 5 -->
+                <!-- 8 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">DINNER</span>
-                    <h5 class="font-serif text-base font-bold text-ivory">Free Session & The Gala Dinner</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Jamuan makan malam istimewa diiringi alunan musik dan ramah tamah hangat.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">18:00 — 19:00 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">The Sarel Dinner &amp; Free Session</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Jamuan makan malam istimewa dan ramah tamah hangat.</p>
                 </div>
 
-                <!-- Item 6 -->
+                <!-- 9 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-crimson border border-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">HIGHLIGHT 02</span>
-                    <h5 class="font-serif text-base font-bold text-goldLight">Performance by Each Group (Dance Flashmob)</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Penampilan spesial Dance Flashmob spektakuler yang telah dipersiapkan tiap kelompok.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">19:00 — 19:30 WIB • HIGHLIGHT 02</span>
+                    <h5 class="font-serif text-base font-bold text-goldLight">Performance — Flashmob</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Penampilan spesial Dance Flashmob penuh energi di panggung utama.</p>
                 </div>
 
-                <!-- Item 7 -->
+                <!-- 10 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">AWARDING & PRIZES</span>
-                    <h5 class="font-serif text-base font-bold text-ivory">Awarding Night, Doorprize & Tukar Kado</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Malam penganugerahan Internal, External, Best Costume Award, Doorprize & Tukar Kado.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">19:30 — 20:00 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Awarding Night</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Malam penganugerahan Internal, External &amp; Best Costume Award.</p>
                 </div>
 
-                <!-- Item 8 -->
+                <!-- 11 -->
                 <div class="relative">
                     <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
-                    <span class="text-[11px] font-bold text-gold tracking-wider">FINALE & AFTER PARTY</span>
-                    <h5 class="font-serif text-base font-bold text-ivory">Foto Bersama, DJ OONG & Karaoke by Arya</h5>
-                    <p class="text-xs text-ivory/70 mt-0.5">Sesi foto keluarga besar Sarel dilanjutkan After Party meriah bersama DJ OONG dan Karaoke.</p>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">20:00 — 20:15 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Doorprize</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Pengundian hadiah spesial untuk para tamu beruntung.</p>
+                </div>
+
+                <!-- 12 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">20:15 — 20:30 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Tukar Kado</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Momen berbagi kebahagiaan bersama seluruh keluarga besar Sarel.</p>
+                </div>
+
+                <!-- 13 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold/65 ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">20:30 — 20:35 WIB</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">Foto Bersama</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Abadikan kebersamaan satu dekade PT Sarel Sentra Inspira.</p>
+                </div>
+
+                <!-- 14 -->
+                <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-gold ring-4 ring-velvet absolute -left-[30.5px] top-1.5"></span>
+                    <span class="text-[11px] font-bold text-gold tracking-wider">20:35 — 21:30 WIB • AFTER PARTY</span>
+                    <h5 class="font-serif text-base font-bold text-ivory">After Party by DJ OONG with Karaoke Lead by Arya</h5>
+                    <p class="text-xs text-ivory/70 mt-0.5">Penutup meriah dengan musik DJ OONG dan sesi karaoke bersama.</p>
                 </div>
             </div>
         </section>
@@ -776,8 +825,9 @@
         ];
 
         function normalizeGuestEntry(item) {
-            if (typeof item === 'string') return { name: item.trim(), category: '', tim: '' };
+            if (typeof item === 'string') return { code: '', name: item.trim(), category: '', tim: '' };
             return {
+                code: (item && item.code ? String(item.code) : '').trim(),
                 name: (item && item.name ? String(item.name) : '').trim(),
                 category: (item && item.category ? String(item.category) : '').trim(),
                 tim: (item && item.tim ? String(item.tim) : '').trim()
@@ -1067,7 +1117,7 @@
         // ============================================================
         // 4. LIVE COUNTDOWN TO TUESDAY, DECEMBER 22, 2026 17:00 WIB
         // ============================================================
-        const targetDate = new Date('2026-12-22T17:00:00+07:00').getTime();
+        const targetDate = new Date('2026-12-22T15:30:00+07:00').getTime();
 
         function updateCountdown() {
             try {
@@ -1131,11 +1181,11 @@
                     'BEGIN:VEVENT',
                     'UID:sarel-gala-2026@sarel.co.id',
                     'DTSTAMP:20261205T100000Z',
-                    'DTSTART:20261222T100000Z',
-                    'DTEND:20261222T160000Z',
+                    'DTSTART:20261222T083000Z',
+                    'DTEND:20261222T143000Z',
                     'SUMMARY:The Sarel Gala 2026 — Sarel 10th Anniversary',
                     'DESCRIPTION:Perayaan 10th Anniversary PT Sarel Sentra Inspira! Dress Code Wajib: Gala / Red Carpet Attire (The Devil Wears Prada, Toy Story, atau Jumanji).',
-                    'LOCATION:PT Sarel Sentra Inspira, Jl. Boulevard Barat Raya, Kelapa Gading, Jakarta Utara',
+                    'LOCATION:Lumé Coffee, Jl. KH Abdullah Syafei No.7, Tebet, Jakarta Selatan',
                     'END:VEVENT',
                     'END:VCALENDAR'
                 ].join('\r\n');
@@ -1153,14 +1203,14 @@
                 window.showModal(
                     '📅',
                     'Hampir Selesai!',
-                    'File <strong>The-Sarel-Gala-2026.ics</strong> telah terunduh. Buka file tersebut, lalu pilih <strong>Tambahkan</strong> agar acara <strong>Selasa, 22 Desember 2026 (17:00 WIB)</strong> masuk ke kalender Anda.'
+                    'File <strong>The-Sarel-Gala-2026.ics</strong> telah terunduh. Buka file tersebut, lalu pilih <strong>Tambahkan</strong> agar acara <strong>Selasa, 22 Desember 2026 (15:30 WIB)</strong> masuk ke kalender Anda.'
                 );
             } catch (err) {
                 console.warn('Calendar download fallback:', err);
                 window.showModal(
                     '📅',
                     'Catat Tanggalnya!',
-                    '<strong>The Sarel Gala 2026 (Sarel 10th Anniversary)</strong><br>Selasa, 22 Desember 2026 • Pukul 17:00 WIB — Selesai<br>Lokasi: PT Sarel Sentra Inspira'
+                    '<strong>The Sarel Gala 2026 (Sarel 10th Anniversary)</strong><br>Selasa, 22 Desember 2026 • Pukul 15:30 — 21:30 WIB<br>Lokasi: Lumé Coffee, Tebet'
                 );
             }
         };
@@ -1168,9 +1218,9 @@
         window.saveToCalendar = function () {
             const gUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
                 + '&text=' + encodeURIComponent('The Sarel Gala 2026 — Sarel 10th Anniversary')
-                + '&dates=20261222T100000Z/20261222T160000Z'
+                + '&dates=20261222T083000Z/20261222T143000Z'
                 + '&details=' + encodeURIComponent('Perayaan 10th Anniversary PT Sarel Sentra Inspira! Dress Code Wajib: Gala / Red Carpet Attire (The Devil Wears Prada, Toy Story, atau Jumanji).')
-                + '&location=' + encodeURIComponent('PT Sarel Sentra Inspira, Jl. Boulevard Barat Raya, Kelapa Gading, Jakarta Utara')
+                + '&location=' + encodeURIComponent('Lumé Coffee, Jl. KH Abdullah Syafei No.7, Tebet, Jakarta Selatan')
                 + '&ctz=Asia/Jakarta';
             const btnCls = 'block w-full text-center px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition active:scale-95';
             window.showModal(
@@ -1199,7 +1249,7 @@
         // Nomor WhatsApp penerima konfirmasi (format internasional, tanpa +)
         const WA_NUMBER = '6281325190789';
 
-        function openWhatsAppConfirmation(name, category, status, note, wish) {
+        function openWhatsAppConfirmation(name, category, status, note, wish, guestCode) {
             const hadir = status === 'Hadir';
             const lines = [
                 '*Konfirmasi Kehadiran - The Sarel Gala 2026*',
@@ -1208,9 +1258,14 @@
                 'Kategori: ' + category,
                 'Kehadiran: ' + (hadir ? 'Hadir' : 'Berhalangan'),
             ];
+            if (guestCode) lines.push('Kode Absen: ' + guestCode);
             if (currentTeam !== null) lines.push('Tim: ' + GALA_THEMES[currentTeam].title);
             if (note) lines.push('Dress code & flashmob: ' + note);
             lines.push('', 'Ucapan: ' + wish);
+            if (hadir && guestCode && window.location.href && window.location.href.startsWith('http')) {
+                const ticketUrl = window.location.origin + window.location.pathname + '?tiket=' + encodeURIComponent(guestCode);
+                lines.push('', 'Link E-Ticket QR: ' + ticketUrl);
+            }
             const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
             const w = window.open(url, '_blank');
             if (!w) window.location.href = url;
@@ -1267,17 +1322,253 @@
                 const countEl = document.getElementById('wishes-count');
                 if (countEl) countEl.textContent = `${wishCounter} Ucapan`;
 
+                const matchedGuest = findExactGuest(name);
+                const guestCode = matchedGuest ? matchedGuest.code : '';
+
                 document.getElementById('rsvp-form').reset();
-                openWhatsAppConfirmation(name, category, status, note, wish);
-                window.showModal(
-                    '🥂',
-                    'Terima Kasih Atas Konfirmasinya!',
-                    `Kehadiran dan ucapan hangat Anda untuk <strong>The Sarel Gala 2026</strong> telah tercatat. Jika WhatsApp tidak terbuka otomatis, mohon izinkan pop-up lalu kirim ulang. Sampai jumpa di atas <em>Red Carpet</em>!`
-                );
+                const waMsg = buildWhatsAppMessage(name, category, status, note, wish, guestCode);
+
+                if (status === 'Hadir' && guestCode) {
+                    window.showTicketModal({ code: guestCode, name: name, category: category }, waMsg);
+                } else {
+                    openWhatsAppConfirmation(name, category, status, note, wish, guestCode);
+                    window.showModal(
+                        '🥂',
+                        'Terima Kasih Atas Konfirmasinya!',
+                        `Kehadiran dan ucapan hangat Anda untuk <strong>The Sarel Gala 2026</strong> telah tercatat. Jika WhatsApp tidak terbuka otomatis, mohon izinkan pop-up lalu kirim ulang.`
+                    );
+                }
             } catch (err) {
                 console.warn('RSVP submit fallback:', err);
             }
         };
+
+        let activeTicketGuest = null;
+        let activeTicketMessage = '';
+
+        function buildWhatsAppMessage(name, category, status, note, wish, guestCode) {
+            const hadir = status === 'Hadir';
+            const lines = [
+                '*Konfirmasi Kehadiran - The Sarel Gala 2026*',
+                '',
+                'Nama: ' + name,
+                'Kategori: ' + category,
+                'Kehadiran: ' + (hadir ? 'Hadir' : 'Berhalangan'),
+            ];
+            if (guestCode) lines.push('Kode Absen: ' + guestCode);
+            if (currentTeam !== null) lines.push('Tim: ' + GALA_THEMES[currentTeam].title);
+            if (note) lines.push('Dress code & flashmob: ' + note);
+            lines.push('', 'Ucapan: ' + wish);
+            if (hadir && guestCode && window.location.href && window.location.href.startsWith('http')) {
+                const ticketUrl = window.location.origin + window.location.pathname + '?tiket=' + encodeURIComponent(guestCode);
+                lines.push('', 'Link E-Ticket QR: ' + ticketUrl);
+            }
+            return lines.join('\n');
+        }
+
+        function buildGuestTicketCanvas() {
+            if (!activeTicketGuest) return null;
+            const qrBox = document.getElementById('rsvp-qr-box');
+            const qrCanvas = qrBox ? qrBox.querySelector('canvas') : null;
+            const qrImg = qrBox ? qrBox.querySelector('img') : null;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 720;
+            canvas.height = 1020;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#0D0D12';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const grad = ctx.createRadialGradient(360, 220, 40, 360, 380, 480);
+            grad.addColorStop(0, 'rgba(212, 175, 55, 0.16)');
+            grad.addColorStop(1, 'rgba(13, 13, 18, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = '#D4AF37';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
+
+            ctx.textAlign = 'center';
+
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('E-TICKET & QR ABSENSI', 360, 98);
+
+            ctx.fillStyle = '#F3E5AB';
+            ctx.font = 'bold 42px Georgia, serif';
+            ctx.fillText('THE SAREL GALA 2026', 360, 152);
+
+            ctx.fillStyle = '#EAE4D7';
+            ctx.font = 'italic 20px Georgia, serif';
+            ctx.fillText('Sarel Sentra Inspira • 10th Anniversary', 360, 188);
+
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(120, 218);
+            ctx.lineTo(600, 218);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            let nameFontSize = 36;
+            const gName = activeTicketGuest.name || 'Tamu Undangan';
+            ctx.font = `bold ${nameFontSize}px Georgia, serif`;
+            while (ctx.measureText(gName).width > 580 && nameFontSize > 22) {
+                nameFontSize -= 2;
+                ctx.font = `bold ${nameFontSize}px Georgia, serif`;
+            }
+            ctx.fillText(gName, 360, 276);
+
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = 'bold 22px monospace';
+            ctx.fillText(`${activeTicketGuest.code}  •  ${activeTicketGuest.category || 'Tamu Undangan'}`, 360, 318);
+
+            const boxX = 180, boxY = 356, boxS = 360, r = 24;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.moveTo(boxX + r, boxY);
+            ctx.lineTo(boxX + boxS - r, boxY);
+            ctx.quadraticCurveTo(boxX + boxS, boxY, boxX + boxS, boxY + r);
+            ctx.lineTo(boxX + boxS, boxY + boxS - r);
+            ctx.quadraticCurveTo(boxX + boxS, boxY + boxS, boxX + boxS - r, boxY + boxS);
+            ctx.lineTo(boxX + r, boxY + boxS);
+            ctx.quadraticCurveTo(boxX, boxY + boxS, boxX, boxY + boxS - r);
+            ctx.lineTo(boxX, boxY + r);
+            ctx.quadraticCurveTo(boxX, boxY, boxX + r, boxY);
+            ctx.closePath();
+            ctx.fill();
+
+            if (qrCanvas) {
+                ctx.drawImage(qrCanvas, boxX + 24, boxY + 24, boxS - 48, boxS - 48);
+            } else if (qrImg && qrImg.complete) {
+                ctx.drawImage(qrImg, boxX + 24, boxY + 24, boxS - 48, boxS - 48);
+            }
+
+            ctx.fillStyle = '#F3E5AB';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('Selasa, 22 Desember 2026', 360, 774);
+
+            ctx.fillStyle = '#EAE4D7';
+            ctx.font = '19px sans-serif';
+            ctx.fillText('Pukul 15:30 — 21:30 WIB (Open Registration 15:30)', 360, 810);
+
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('Lumé Coffee', 360, 858);
+
+            ctx.fillStyle = 'rgba(234, 228, 215, 0.8)';
+            ctx.font = '18px sans-serif';
+            ctx.fillText('Jl. KH Abdullah Syafei No.7, Tebet, Jakarta Selatan', 360, 890);
+
+            ctx.fillStyle = 'rgba(212, 175, 55, 0.85)';
+            ctx.font = 'italic 17px Georgia, serif';
+            ctx.fillText('Tunjukkan E-Ticket QR ini di meja registrasi saat acara berlangsung', 360, 954);
+
+            return canvas;
+        }
+
+        window.showTicketModal = function (guest, waMessage) {
+            activeTicketGuest = guest;
+            activeTicketMessage = waMessage || ('*E-Ticket The Sarel Gala 2026*\nNama: ' + guest.name + '\nKode Absen: ' + guest.code);
+            const bodyHtml = `
+                <p class="text-xs text-ivory/85 mb-3">Simpan atau kirim <strong>E-Ticket QR</strong> di bawah ini bersama pesan konfirmasi Anda.</p>
+                <div class="rounded-2xl bg-velvet border border-gold/45 p-4 text-center space-y-2.5">
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">The Sarel Gala 2026</p>
+                    <p class="font-serif text-base font-bold text-goldLight leading-snug">${escapeHtml(guest.name)}</p>
+                    <div class="flex items-center justify-center gap-2 text-[11px] text-ivory/80">
+                        <span class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-goldLight font-mono font-semibold">${escapeHtml(guest.code)}</span>
+                        <span>•</span>
+                        <span>${escapeHtml(guest.category || 'Tamu Undangan')}</span>
+                    </div>
+                    <div class="inline-block bg-white p-2.5 rounded-xl shadow-md mt-1">
+                        <div id="rsvp-qr-box"></div>
+                    </div>
+                    <p class="text-[10px] text-ivory/65">Selasa, 22 Desember 2026 • 15:30 WIB • Lumé Coffee</p>
+                </div>
+                <div class="space-y-2 mt-3">
+                    <button type="button" onclick="window.shareTicketToWhatsApp()" class="btn-gold-shimmer w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow cursor-pointer transition active:scale-95">
+                        Kirim Gambar QR + Pesan ke WA
+                    </button>
+                    <button type="button" onclick="window.downloadGuestTicket()" class="w-full py-2.5 rounded-xl border border-gold/45 bg-velvet hover:bg-gold/10 text-goldLight font-bold text-xs uppercase tracking-wider cursor-pointer transition active:scale-95">
+                        Unduh E-Ticket QR (PNG)
+                    </button>
+                </div>
+                <p id="share-ticket-hint" class="text-[10px] text-ivory/55 mt-2">Di HP, tombol kirim akan membuka menu bagikan (pilih WhatsApp) dengan gambar QR &amp; pesan sekaligus.</p>
+            `;
+            window.showModal('🎟️', 'E-Ticket & QR Absensi Anda', bodyHtml);
+            const qrBox = document.getElementById('rsvp-qr-box');
+            if (qrBox && typeof QRCode === 'function') {
+                qrBox.innerHTML = '';
+                new QRCode(qrBox, {
+                    text: guest.code,
+                    width: 150,
+                    height: 150,
+                    colorDark: '#0D0D12',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+        };
+
+        window.downloadGuestTicket = function () {
+            const canvas = buildGuestTicketCanvas();
+            if (!canvas || !activeTicketGuest) return;
+            const safeName = (activeTicketGuest.name || 'Tamu').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = `Tiket_Sarel_Gala_2026_${activeTicketGuest.code}_${safeName}.png`;
+            a.click();
+        };
+
+        window.shareTicketToWhatsApp = async function () {
+            const canvas = buildGuestTicketCanvas();
+            if (!canvas || !activeTicketGuest) return;
+            const safeName = (activeTicketGuest.name || 'Tamu').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+            const filename = `Tiket_Sarel_Gala_2026_${activeTicketGuest.code}_${safeName}.png`;
+
+            try {
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                const file = new File([blob], filename, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'E-Ticket The Sarel Gala 2026',
+                        text: activeTicketMessage
+                    });
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+                console.warn('Web Share fallback:', err);
+            }
+
+            // Fallback (desktop/browser tanpa Web Share file): unduh gambar + buka WA teks
+            window.downloadGuestTicket();
+            const waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(activeTicketMessage);
+            window.open(waUrl, '_blank');
+        };
+
+        function checkTicketParam() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const tiket = (params.get('tiket') || '').trim().toUpperCase();
+                if (!tiket) return;
+                const guest = getNormalizedGuests().find(g => g.code.toUpperCase() === tiket);
+                if (guest) {
+                    const cover = document.getElementById('cover-screen');
+                    if (cover && !cover.classList.contains('opened')) {
+                        cover.classList.add('opened');
+                        lockScroll(false);
+                    }
+                    window.showTicketModal(guest);
+                }
+            } catch (e) {}
+        }
 
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
@@ -1289,6 +1580,7 @@
             initGuestName();
             initTeam();
             initRsvpNameCombobox();
+            checkTicketParam();
             updateCountdown();
             setInterval(updateCountdown, 1000);
         });
