@@ -1258,10 +1258,18 @@
                         `Kehadiran dan ucapan hangat Anda untuk <strong>The Sarel Gala 2026</strong> telah tercatat. Jika WhatsApp tidak terbuka otomatis, mohon izinkan pop-up lalu kirim ulang.`
                     );
                 } else {
+                    openWhatsAppConfirmation(name, category, status, note, wish, guestCode);
+                    const waFallbackUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMsg);
                     window.showModal(
                         '💌',
                         'Konfirmasi Tercatat',
-                        `Terima kasih <strong>${escapeHtml(name)}</strong>, konfirmasi ketidakhadiran serta ucapan dan doa Anda untuk <strong>The Sarel Gala 2026</strong> telah tercatat.`
+                        `<p class="mb-3">Terima kasih <strong>${escapeHtml(name)}</strong>, konfirmasi ketidakhadiran serta ucapan dan doa Anda telah tercatat.</p>
+                        <p class="text-[11px] text-goldLight/95 bg-gold/10 border border-gold/30 rounded-xl px-3 py-2 mb-3 leading-relaxed">
+                            📲 Silakan kirim konfirmasi ini ke WhatsApp <strong>Esmeralda</strong> (+62 859-5419-2985).
+                        </p>
+                        <a href="${waFallbackUrl}" target="_blank" rel="noopener" class="btn-gold-shimmer block w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow text-center">
+                            Kirim Konfirmasi ke WA Esmeralda
+                        </a>`
                     );
                 }
             } catch (err) {
