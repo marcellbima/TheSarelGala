@@ -1164,7 +1164,7 @@
         let wishCounter = 1;
 
         // Nomor WhatsApp penerima konfirmasi (format internasional, tanpa +)
-        const WA_NUMBER = '6281325190789';
+        const WA_NUMBER = '6285954192985';
 
         function openWhatsAppConfirmation(name, category, status, note, wish, guestCode) {
             const hadir = status === 'Hadir';
@@ -1483,14 +1483,14 @@
                     ${guest.group ? buildGroupPreviewHtml(guest.group) : ''}
                 </div>
                 <div class="space-y-2 mt-3">
+                    <p class="text-[11px] text-goldLight/95 bg-gold/10 border border-gold/30 rounded-xl px-3 py-2 text-center leading-relaxed">
+                        📲 Silakan kirim konfirmasi &amp; E-Ticket ini ke WhatsApp <strong>Esmeralda</strong> (+62 859-5419-2985).
+                    </p>
                     <button type="button" onclick="window.shareTicketToWhatsApp()" class="btn-gold-shimmer w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow cursor-pointer transition active:scale-95">
                         Kirim Gambar QR + Pesan ke WA
                     </button>
-                    <button type="button" onclick="window.downloadGuestTicket()" class="w-full py-2.5 rounded-xl border border-gold/45 bg-velvet hover:bg-gold/10 text-goldLight font-bold text-xs uppercase tracking-wider cursor-pointer transition active:scale-95">
-                        Unduh E-Ticket QR (PNG)
-                    </button>
                 </div>
-                <p id="share-ticket-hint" class="text-[10px] text-ivory/55 mt-2">Di HP, tombol kirim akan membuka menu bagikan (pilih WhatsApp) dengan gambar QR &amp; pesan sekaligus.</p>
+                <p id="share-ticket-hint" class="text-[10px] text-ivory/55 mt-2">Di HP, tombol kirim akan membuka menu bagikan — pilih <strong>WhatsApp</strong> lalu kirim ke kontak <strong>Esmeralda</strong>.</p>
             `;
             window.showModal('🎟️', 'E-Ticket & QR Absensi Anda', bodyHtml);
             const qrBox = document.getElementById('rsvp-qr-box');
