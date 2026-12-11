@@ -394,10 +394,10 @@
                         </span>
                         <h4 class="font-serif text-base font-bold text-ivory">GALA GLAMOUR</h4>
                         <p class="text-xs text-ivory/85 mt-1 leading-relaxed">
-                            Tunjukkan pesona terbaik Anda! Seluruh tamu wajib hadir dalam balutan busana bertema <strong>Gala</strong> yang dipadukan dengan karakter ikonik dari salah satu <strong>3 Tema Kelompok</strong> di bawah ini. Siapkan gaya paling memukau karena panitia telah menyiapkan penghargaan bergengsi <strong>Best Costume Award</strong>!
+                            Tunjukkan pesona terbaik Anda! Seluruh tamu wajib hadir dalam balutan busana bertema <strong>Gala</strong> yang dipadukan dengan karakter ikonik sesuai tema kelompok masing-masing (<strong>The Devil Wears Prada</strong>, <strong>Toy Story</strong>, atau <strong>Jumanji</strong>). Siapkan gaya paling memukau karena panitia telah menyiapkan penghargaan bergengsi <strong>Best Costume Award</strong>!
                         </p>
                         <div class="mt-2.5 px-3 py-2 rounded-xl bg-velvet/65 border border-rose-400/45 text-[11px] text-rose-200 leading-relaxed">
-                            ⚠️ <strong>Catatan Penting:</strong> Tamu yang hadir tidak sesuai dengan dress code(<em>salah kostum</em>) akan dikenakan <strong>hukuman spesial</strong> dari panitia!❤️
+                            ⚠️ <strong>Catatan Penting:</strong> Tamu yang hadir tidak sesuai dengan dress code (<em>salah kostum</em>) akan dikenakan <strong>hukuman spesial</strong> dari panitia!❤️
                         </div>
                     </div>
                 </div>
@@ -413,7 +413,7 @@
                         <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Info Wajib Tamu</span>
                         <h4 class="font-serif text-base font-bold text-goldLight">Tukar Kado (Rp 150.000)</h4>
                         <p class="text-xs text-ivory/85 mt-1 leading-relaxed">
-                            Setiap peserta diwajibkan membawa <strong>1 buah kado</strong> senilai <strong>Rp 150.000</strong> (dibungkus rapi warna merah, tanpa nama) <em> Dimohon untuk membawa hadiah yang proper sesuai dengan nominal yang sudah ditentukan.</em>
+                            Setiap peserta diwajibkan membawa <strong>1 buah kado</strong> senilai <strong>Rp 150.000</strong> (dibungkus rapi warna merah, tanpa nama). <em>Dimohon untuk membawa hadiah yang proper sesuai dengan nominal yang sudah ditentukan.</em>
                         </p>
                     </div>
                 </div>
@@ -585,14 +585,12 @@
                     <p id="rsvp-name-error" class="hidden text-[11px] text-rose-300 mt-1">Pilih nama yang sesuai dari daftar tamu agar sinkron dengan barcode absensi.</p>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-goldLight font-semibold mb-1">Konfirmasi Hadir</label>
-                        <select id="rsvp-status" class="w-full px-3 py-2.5 rounded-xl bg-velvet border border-gold/35 text-xs text-ivory focus:outline-none focus:border-gold">
-                            <option value="Hadir">Hadir & Siap Gala!</option>
-                            <option value="Berhalangan">Maaf, Berhalangan</option>
-                        </select>
-                    </div>
+                <div>
+                    <label class="block text-xs text-goldLight font-semibold mb-1">Konfirmasi Hadir</label>
+                    <select id="rsvp-status" class="w-full px-3.5 py-2.5 rounded-xl bg-velvet border border-gold/35 text-xs text-ivory focus:outline-none focus:border-gold">
+                        <option value="Hadir">Hadir & Siap Gala!</option>
+                        <option value="Berhalangan">Maaf, Berhalangan</option>
+                    </select>
                 </div>
 
 
@@ -798,7 +796,6 @@
             const dropdown = document.getElementById('rsvp-name-dropdown');
             const wrapper = document.getElementById('rsvp-name-wrapper');
             const errEl = document.getElementById('rsvp-name-error');
-            const categoryEl = document.getElementById('rsvp-category');
             if (!input || !dropdown || !toggleBtn || !wrapper) return;
 
             function hideError() {
@@ -807,10 +804,6 @@
 
             function selectGuest(guest) {
                 input.value = guest.name;
-                if (guest.category && categoryEl) {
-                    const hasOpt = Array.from(categoryEl.options).some(o => o.value === guest.category);
-                    if (hasOpt) categoryEl.value = guest.category;
-                }
                 hideError();
                 dropdown.classList.add('hidden');
             }
@@ -883,13 +876,7 @@
                     const rsvpInput = document.getElementById('rsvp-name');
                     const matched = findExactGuest(cleanName);
                     if (rsvpInput) rsvpInput.value = matched ? matched.name : cleanName;
-                    if (matched && matched.category) {
-                        const catEl = document.getElementById('rsvp-category');
-                        if (catEl) {
-                            const hasOpt = Array.from(catEl.options).some(o => o.value === matched.category);
-                            if (hasOpt) catEl.value = matched.category;
-                        }
-                    }
+
                 }
             } catch (err) {
                 console.warn('Guest name parse fallback:', err);
@@ -1203,7 +1190,7 @@
                 '*Konfirmasi Kehadiran - The Sarel Gala 2026*',
                 '',
                 'Nama: ' + name,
-                'Kategori: ' + category,
+                ...(category ? ['Kategori: ' + category] : []),
                 'Kehadiran: ' + (hadir ? 'Hadir' : 'Berhalangan'),
             ];
             if (guestCode) lines.push('Kode Absen: ' + guestCode);
@@ -1245,9 +1232,12 @@
                     name = matched.name;
                     if (errEl) errEl.classList.add('hidden');
                 }
-                const category = document.getElementById('rsvp-category').value;
+                const matchedGuest = findExactGuest(name);
+                const category = matchedGuest ? matchedGuest.category : '';
+                const guestCode = matchedGuest ? matchedGuest.code : '';
+                const guestGroup = matchedGuest ? matchedGuest.group : '';
                 const status = document.getElementById('rsvp-status').value;
-                const note = document.getElementById('rsvp-note').value.trim();
+                const note = '';
                 const wish = document.getElementById('rsvp-wish').value.trim();
 
                 if (!name || !wish) return;
@@ -1257,6 +1247,7 @@
                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                     : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
 
+                const metaLine = [category, guestGroup].filter(Boolean).map(escapeHtml).join(' • ');
                 const card = document.createElement('div');
                 card.className = 'glass-card rounded-2xl p-3.5 border-gold/55 transition-all';
                 card.innerHTML = `
@@ -1264,7 +1255,7 @@
                         <span class="text-xs font-bold text-goldLight">${escapeHtml(name)}</span>
                         <span class="text-[10px] px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(status)}</span>
                     </div>
-                    <p class="text-[10px] text-ivory/55 mb-1.5">${escapeHtml(category)}${note ? ' • ' + escapeHtml(note) : ''}</p>
+                    ${metaLine ? `<p class="text-[10px] text-ivory/55 mb-1.5">${metaLine}</p>` : ''}
                     <p class="text-xs text-ivory/90 leading-relaxed">${escapeHtml(wish)}</p>
                 `;
 
@@ -1272,10 +1263,6 @@
                 wishCounter++;
                 const countEl = document.getElementById('wishes-count');
                 if (countEl) countEl.textContent = `${wishCounter} Ucapan`;
-
-                const matchedGuest = findExactGuest(name);
-                const guestCode = matchedGuest ? matchedGuest.code : '';
-                const guestGroup = matchedGuest ? matchedGuest.group : '';
 
                 document.getElementById('rsvp-form').reset();
                 const waMsg = buildWhatsAppMessage(name, category, status, note, wish, guestCode, guestGroup);
@@ -1351,7 +1338,7 @@
                 '*Konfirmasi Kehadiran - The Sarel Gala 2026*',
                 '',
                 'Nama: ' + name,
-                'Kategori: ' + category,
+                ...(category ? ['Kategori: ' + category] : []),
                 'Kehadiran: ' + (hadir ? 'Hadir' : 'Berhalangan'),
             ];
             if (guestCode) lines.push('Kode Absen: ' + guestCode);
@@ -1569,7 +1556,8 @@
             // Fallback (desktop/browser tanpa Web Share file): unduh gambar + buka WA teks
             window.downloadGuestTicket();
             const waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(activeTicketMessage);
-            window.open(waUrl, '_blank');
+            const w = window.open(waUrl, '_blank');
+            if (!w) window.location.href = waUrl;
         };
 
         function checkTicketParam() {
