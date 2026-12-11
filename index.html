@@ -1251,12 +1251,18 @@
 
                 if (status === 'Hadir' && guestCode) {
                     window.showTicketModal({ code: guestCode, name: name, category: category, group: guestGroup }, waMsg);
-                } else {
+                } else if (status === 'Hadir') {
                     openWhatsAppConfirmation(name, category, status, note, wish, guestCode);
                     window.showModal(
                         '🥂',
                         'Terima Kasih Atas Konfirmasinya!',
                         `Kehadiran dan ucapan hangat Anda untuk <strong>The Sarel Gala 2026</strong> telah tercatat. Jika WhatsApp tidak terbuka otomatis, mohon izinkan pop-up lalu kirim ulang.`
+                    );
+                } else {
+                    window.showModal(
+                        '💌',
+                        'Konfirmasi Tercatat',
+                        `Terima kasih <strong>${escapeHtml(name)}</strong>, konfirmasi ketidakhadiran serta ucapan dan doa Anda untuk <strong>The Sarel Gala 2026</strong> telah tercatat.`
                     );
                 }
             } catch (err) {
@@ -1467,9 +1473,11 @@
                         <span>•</span>
                         <span>${escapeHtml(guest.category || 'Tamu Undangan')}</span>
                     </div>
-                    ${guest.group ? `<div class="inline-block px-3 py-1 rounded-full bg-crimson/35 border border-gold/40 text-[11px] font-semibold text-goldLight">Kelompok: ${escapeHtml(guest.group)}</div>` : ''}
-                    <div class="inline-block bg-white p-2.5 rounded-xl shadow-md mt-1">
-                        <div id="rsvp-qr-box"></div>
+                    ${guest.group ? `<div class="flex justify-center"><span class="inline-block px-3.5 py-1 rounded-full bg-crimson/35 border border-gold/40 text-[11px] font-semibold text-goldLight">Kelompok: ${escapeHtml(guest.group)}</span></div>` : ''}
+                    <div class="flex justify-center pt-1">
+                        <div class="inline-block bg-white p-2.5 rounded-xl shadow-md">
+                            <div id="rsvp-qr-box"></div>
+                        </div>
                     </div>
                     <p class="text-[10px] text-ivory/65">Selasa, 22 Desember 2026 • 15:30 WIB • Lumé Coffee</p>
                     <div class="rounded-xl bg-crimson/25 border border-rose-400/40 px-3 py-2 text-[10px] text-rose-200 text-left space-y-1">
