@@ -719,12 +719,12 @@
             { code: "SG26-006", name: "Jeremy Adam Yanuar", category: "Internal", group: "The Devil Wears Prada" },
             { code: "SG26-007", name: "Thing Thing Liuni", category: "Internal", group: "Jumanji" },
             { code: "SG26-008", name: "Sari Cynthia", category: "Internal", group: "The Devil Wears Prada" },
-            { code: "SG26-009", name: "Putri Ramdhani", category: "Internal", group: "The Devil Wears Prada" },
+            { code: "SG26-009", name: "Putri Ramdhani", category: "Internal", group: "Jumanji" },
             { code: "SG26-010", name: "Siwi Wilisingtyas", category: "Internal", group: "Jumanji" },
             { code: "SG26-011", name: "Abdi Nurdiansyah", category: "Internal", group: "Toy Story" },
             { code: "SG26-012", name: "Uny Fhauziah", category: "Internal", group: "Toy Story" },
-            { code: "SG26-013", name: "Esmeralda", category: "Internal", group: "Panitia" },
-            { code: "SG26-014", name: "Audi", category: "Internal", group: "Jumanji" },
+            { code: "SG26-013", name: "Esmeralda", category: "Internal", group: "The Devil Wears Prada", isPanitia: true },
+            { code: "SG26-014", name: "Audi", category: "Internal", group: "The Devil Wears Prada" },
             { code: "SG26-015", name: "Gracius Anggi", category: "Internal", group: "Jumanji" },
             { code: "SG26-016", name: "Sandy Budjamin", category: "Internal", group: "Jumanji" },
             { code: "SG26-017", name: "Yosua Y Bima P", category: "Internal", group: "Toy Story" },
@@ -739,7 +739,6 @@
             { code: "SG26-026", name: "Gunawan", category: "Internal", group: "Toy Story" },
             { code: "SG26-027", name: "Sri Rama (Cen)", category: "Internal", group: "Jumanji" },
             // 10 Eksternal
-            { code: "SG26-028", name: "Fatma", category: "Eksternal", group: "The Devil Wears Prada" },
             { code: "SG26-029", name: "Dida", category: "Eksternal", group: "Jumanji" },
             { code: "SG26-030", name: "Hans", category: "Eksternal", group: "The Devil Wears Prada" },
             { code: "SG26-031", name: "Lenny", category: "Eksternal", group: "Toy Story" },
@@ -751,14 +750,28 @@
             { code: "SG26-037", name: "Estiko", category: "Eksternal", group: "Jumanji" }
         ];
 
+        const TUKAR_KADO_EXCLUDED_NAMES = ['bayu', 'dwi', 'barok', 'gun', 'gunawan'];
+
+        function isExcludedFromTukarKado(name) {
+            const n = (name || '').trim().toLowerCase();
+            return TUKAR_KADO_EXCLUDED_NAMES.includes(n);
+        }
+
         function normalizeGuestEntry(item) {
-            if (typeof item === 'string') return { code: '', name: item.trim(), category: '', group: '', tim: '' };
+            if (typeof item === 'string') return { code: '', name: item.trim(), category: '', group: '', tim: '', isPanitia: false, excludeTukarKado: isExcludedFromTukarKado(item), eligibleDoorprize: true };
+            const name = (item && item.name ? String(item.name) : '').trim();
+            const category = (item && item.category ? String(item.category) : '').trim();
+            const group = (item && item.group ? String(item.group) : '').trim();
+            const isPanitia = Boolean((item && item.isPanitia) || group === 'Panitia');
             return {
                 code: (item && item.code ? String(item.code) : '').trim(),
-                name: (item && item.name ? String(item.name) : '').trim(),
-                category: (item && item.category ? String(item.category) : '').trim(),
-                group: (item && item.group ? String(item.group) : '').trim(),
-                tim: (item && item.tim ? String(item.tim) : '').trim()
+                name: name,
+                category: category,
+                group: group,
+                tim: (item && item.tim ? String(item.tim) : '').trim(),
+                isPanitia: isPanitia,
+                excludeTukarKado: isExcludedFromTukarKado(name),
+                eligibleDoorprize: category.toLowerCase() !== 'eksternal' && !['irham', 'sri rama (cen)', 'sri rama', 'cakrajono lawoto', 'lina sofiar', 'suryanto'].includes(name.toLowerCase())
             };
         }
 
@@ -1179,7 +1192,11 @@
             if (note) lines.push('Dress code & flashmob: ' + note);
             lines.push('', 'Ucapan: ' + wish);
             if (hadir) {
-                lines.push('', 'Catatan Penting:', '• Wajib bawa kado Tukar Kado senilai Rp 150.000', '• Patuhi tema kostum kelompok (salah kostum ada hukuman)');
+                lines.push('', 'Catatan Penting:');
+                if (!isExcludedFromTukarKado(name)) {
+                    lines.push('• Wajib bawa kado Tukar Kado senilai Rp 150.000');
+                }
+                lines.push('• Patuhi tema kostum kelompok (salah kostum ada hukuman)');
             }
             if (hadir && guestCode && window.location.href && window.location.href.startsWith('http')) {
                 const ticketUrl = window.location.origin + window.location.pathname + '?tiket=' + encodeURIComponent(guestCode);
@@ -1217,6 +1234,8 @@
                 const category = matchedGuest ? matchedGuest.category : '';
                 const guestCode = matchedGuest ? matchedGuest.code : '';
                 const guestGroup = matchedGuest ? matchedGuest.group : '';
+                const isPanitia = matchedGuest ? matchedGuest.isPanitia : false;
+                const displayGroup = guestGroup ? (isPanitia && guestGroup !== 'Panitia' ? `${guestGroup} • Panitia` : guestGroup) : '';
                 const status = document.getElementById('rsvp-status').value;
                 const note = '';
                 const wish = document.getElementById('rsvp-wish').value.trim();
@@ -1228,7 +1247,7 @@
                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                     : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
 
-                const metaLine = guestGroup ? escapeHtml(guestGroup) : '';
+                const metaLine = displayGroup ? escapeHtml(displayGroup) : '';
                 const card = document.createElement('div');
                 card.className = 'glass-card rounded-2xl p-3.5 border-gold/55 transition-all';
                 card.innerHTML = `
@@ -1246,10 +1265,10 @@
                 if (countEl) countEl.textContent = `${wishCounter} Ucapan`;
 
                 document.getElementById('rsvp-form').reset();
-                const waMsg = buildWhatsAppMessage(name, category, status, note, wish, guestCode, guestGroup);
+                const waMsg = buildWhatsAppMessage(name, category, status, note, wish, guestCode, displayGroup);
 
                 if (status === 'Hadir' && guestCode) {
-                    window.showTicketModal({ code: guestCode, name: name, category: category, group: guestGroup }, waMsg);
+                    window.showTicketModal({ code: guestCode, name: name, category: category, group: guestGroup, displayGroup: displayGroup, excludeTukarKado: matchedGuest ? matchedGuest.excludeTukarKado : isExcludedFromTukarKado(name) }, waMsg);
                 } else if (status === 'Hadir') {
                     openWhatsAppConfirmation(name, category, status, note, wish, guestCode);
                     window.showModal(
@@ -1477,7 +1496,7 @@
                     <div class="flex items-center justify-center text-[11px] text-ivory/80">
                         <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-goldLight font-mono font-semibold">${escapeHtml(guest.code)}</span>
                     </div>
-                    ${guest.group ? `<div class="flex justify-center"><span class="inline-block px-3.5 py-1 rounded-full bg-crimson/35 border border-gold/40 text-[11px] font-semibold text-goldLight">Kelompok: ${escapeHtml(guest.group)}</span></div>` : ''}
+                    ${(guest.displayGroup || guest.group) ? `<div class="flex justify-center"><span class="inline-block px-3.5 py-1 rounded-full bg-crimson/35 border border-gold/40 text-[11px] font-semibold text-goldLight">Kelompok: ${escapeHtml(guest.displayGroup || guest.group)}</span></div>` : ''}
                     <div class="flex justify-center pt-1">
                         <div class="inline-block bg-white p-2.5 rounded-xl shadow-md">
                             <div id="rsvp-qr-box"></div>
@@ -1485,7 +1504,7 @@
                     </div>
                     <p class="text-[10px] text-ivory/65">Selasa, 22 Desember 2026 • 15:30 WIB • Lumé Coffee</p>
                     <div class="rounded-xl bg-crimson/25 border border-rose-400/40 px-3 py-2 text-[10px] text-rose-200 text-left space-y-1">
-                        <p>🎁 <strong>Tukar Kado:</strong> Wajib bawa kado senilai <strong>Rp 150.000</strong>.</p>
+                        ${guest.excludeTukarKado ? '' : '<p>🎁 <strong>Tukar Kado:</strong> Wajib bawa kado senilai <strong>Rp 150.000</strong>.</p>'}
                         <p>⚠️ <strong>Kostum:</strong> Patuhi tema kelompok (salah kostum ada <strong>hukuman</strong>).</p>
                     </div>
                     ${guest.group ? buildGroupPreviewHtml(guest.group) : ''}
