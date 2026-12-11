@@ -618,7 +618,7 @@
                             <span class="text-xs font-bold text-goldLight">Tim Panitia</span>
                             <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hadir</span>
                         </div>
-                        <p class="text-[10px] text-ivory/55 mb-1.5">Internal • Panitia</p>
+                        <p class="text-[10px] text-ivory/55 mb-1.5">Panitia</p>
                         <p class="text-xs text-ivory/90 leading-relaxed">Selamat 10 Tahun Sarel Sentra Inspira! Semoga makin solid, sukses terus, dan siap guncang panggung Dance Flashmob!</p>
                     </div>
                 </div>
@@ -1172,7 +1172,6 @@
                 '*Konfirmasi Kehadiran - The Sarel Gala 2026*',
                 '',
                 'Nama: ' + name,
-                ...(category ? ['Kategori: ' + category] : []),
                 'Kehadiran: ' + (hadir ? 'Hadir' : 'Berhalangan'),
             ];
             if (guestCode) lines.push('Kode Absen: ' + guestCode);
@@ -1229,7 +1228,7 @@
                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                     : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
 
-                const metaLine = [category, guestGroup].filter(Boolean).map(escapeHtml).join(' • ');
+                const metaLine = guestGroup ? escapeHtml(guestGroup) : '';
                 const card = document.createElement('div');
                 card.className = 'glass-card rounded-2xl p-3.5 border-gold/55 transition-all';
                 card.innerHTML = `
@@ -1326,7 +1325,6 @@
                 '*Konfirmasi Kehadiran - The Sarel Gala 2026*',
                 '',
                 'Nama: ' + name,
-                ...(category ? ['Kategori: ' + category] : []),
                 'Kehadiran: ' + (hadir ? 'Hadir' : 'Berhalangan'),
             ];
             if (guestCode) lines.push('Kode Absen: ' + guestCode);
@@ -1404,7 +1402,7 @@
 
             ctx.fillStyle = '#D4AF37';
             ctx.font = 'bold 20px monospace';
-            ctx.fillText(`${activeTicketGuest.code}  •  ${activeTicketGuest.category || 'Tamu Undangan'}`, 360, 312);
+            ctx.fillText(`${activeTicketGuest.code}`, 360, 312);
 
             if (activeTicketGuest.group) {
                 ctx.fillStyle = '#F3E5AB';
@@ -1468,10 +1466,8 @@
                 <div class="rounded-2xl bg-velvet border border-gold/45 p-4 text-center space-y-2.5">
                     <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">The Sarel Gala 2026</p>
                     <p class="font-serif text-base font-bold text-goldLight leading-snug">${escapeHtml(guest.name)}</p>
-                    <div class="flex items-center justify-center gap-2 text-[11px] text-ivory/80">
-                        <span class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-goldLight font-mono font-semibold">${escapeHtml(guest.code)}</span>
-                        <span>•</span>
-                        <span>${escapeHtml(guest.category || 'Tamu Undangan')}</span>
+                    <div class="flex items-center justify-center text-[11px] text-ivory/80">
+                        <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-goldLight font-mono font-semibold">${escapeHtml(guest.code)}</span>
                     </div>
                     ${guest.group ? `<div class="flex justify-center"><span class="inline-block px-3.5 py-1 rounded-full bg-crimson/35 border border-gold/40 text-[11px] font-semibold text-goldLight">Kelompok: ${escapeHtml(guest.group)}</span></div>` : ''}
                     <div class="flex justify-center pt-1">
