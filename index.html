@@ -1271,10 +1271,7 @@
         async function loadWishesFromSheet() {
             if (!WISHES_API_URL) return;
             try {
-                const res = await fetch(WISHES_API_URL + '?t=' + Date.now(), {
-                    cache: 'no-store',
-                    redirect: 'follow'
-                });
+                const res = await fetch(WISHES_API_URL + '?t=' + Date.now());
                 if (!res.ok) return;
                 const data = await res.json();
                 const rows = Array.isArray(data && data.wishes) ? data.wishes : [];
@@ -1740,6 +1737,7 @@
             initRsvpNameCombobox();
             checkTicketParam();
             loadWishesFromSheet();
+            setInterval(loadWishesFromSheet, 30000);
             updateCountdown();
             setInterval(updateCountdown, 1000);
         });
