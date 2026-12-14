@@ -1268,33 +1268,61 @@
             return card;
         }
 
-        async function loadWishesFromSheet() {
-            if (!WISHES_API_URL) return;
+        const WISHES_SHEET_ID = '16MknrVQqjyc9R9SEZaYN7ZjHVEUYZmEDJ9kwVq4AL-4';
+
+        function renderWishesRows(rows) {
+            if (!Array.isArray(rows) || !rows.length) return;
+            const wishesList = document.getElementById('wishes-list');
+            if (!wishesList) return;
+            const defaultCards = Array.from(wishesList.querySelectorAll('[data-default-wish="panitia"]'));
+            wishesList.innerHTML = '';
+            rows.forEach(item => {
+                if (!item || !item.name || !item.wish) return;
+                wishesList.appendChild(createWishCard(
+                    String(item.name),
+                    String(item.status || 'Hadir'),
+                    String(item.group || ''),
+                    String(item.wish)
+                ));
+            });
+            defaultCards.forEach(el => wishesList.appendChild(el));
+            wishCounter = wishesList.children.length;
+            const countEl = document.getElementById('wishes-count');
+            if (countEl) countEl.textContent = `${wishCounter} Ucapan`;
+        }
+
+        window.handleGvizWishes = function (resp) {
             try {
-                const res = await fetch(WISHES_API_URL + '?t=' + Date.now());
-                if (!res.ok) return;
-                const data = await res.json();
-                const rows = Array.isArray(data && data.wishes) ? data.wishes : [];
-                if (!rows.length) return;
-                const wishesList = document.getElementById('wishes-list');
-                if (!wishesList) return;
-                const defaultCards = Array.from(wishesList.querySelectorAll('[data-default-wish="panitia"]'));
-                wishesList.innerHTML = '';
-                rows.forEach(item => {
-                    if (!item || !item.name || !item.wish) return;
-                    wishesList.appendChild(createWishCard(
-                        String(item.name),
-                        String(item.status || 'Hadir'),
-                        String(item.group || ''),
-                        String(item.wish)
-                    ));
-                });
-                defaultCards.forEach(el => wishesList.appendChild(el));
-                wishCounter = wishesList.children.length;
-                const countEl = document.getElementById('wishes-count');
-                if (countEl) countEl.textContent = `${wishCounter} Ucapan`;
+                const tableRows = resp && resp.table && Array.isArray(resp.table.rows) ? resp.table.rows : [];
+                const parsed = [];
+                for (let i = tableRows.length - 1; i >= 0; i--) {
+                    const c = (tableRows[i] && tableRows[i].c) || [];
+                    const val = (idx) => (c[idx] && c[idx].v != null) ? String(c[idx].v).trim() : '';
+                    const name = val(2);
+                    const status = val(3) || 'Hadir';
+                    const group = val(4);
+                    const wish = val(5);
+                    if (!name || !wish || name.toLowerCase() === 'nama') continue;
+                    parsed.push({ name, status, group, wish });
+                }
+                if (parsed.length) renderWishesRows(parsed);
             } catch (err) {
-                console.warn('Load wishes from Sheet failed:', err);
+                console.warn('Parse gviz wishes failed:', err);
+            }
+        };
+
+        function loadWishesFromSheet() {
+            if (!WISHES_SHEET_ID) return;
+            try {
+                const oldScript = document.getElementById('gviz-wishes-script');
+                if (oldScript) oldScript.remove();
+                const s = document.createElement('script');
+                s.id = 'gviz-wishes-script';
+                s.async = true;
+                s.src = `https://docs.google.com/spreadsheets/d/${WISHES_SHEET_ID}/gviz/tq?sheet=Sheet1&tqx=responseHandler:handleGvizWishes&t=${Date.now()}`;
+                document.body.appendChild(s);
+            } catch (err) {
+                console.warn('Load wishes script failed:', err);
             }
         }
 
