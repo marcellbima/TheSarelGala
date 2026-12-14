@@ -1170,6 +1170,69 @@
 
         // Nomor WhatsApp penerima konfirmasi (format internasional, tanpa +)
         const WA_NUMBER = '6285954192985';
+        // Tempel URL Web App Google Apps Script (/exec) di bawah ini agar Wishes & Prayers tersinkron ke Google Sheet "Database Web"
+        const WISHES_API_URL = 'https://script.google.com/macros/s/AKfycby9wPf76mz1QgY4TMSAa1WqseGy4SCcvPGMghjPSzkDMN5zpMX0oa-Z0kAoxrU-XF1L/exec';
+
+        function createWishCard(name, status, metaLine, wish) {
+            const badgeClass = status === 'Hadir'
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+            const card = document.createElement('div');
+            card.className = 'glass-card rounded-2xl p-3.5 border-gold/55 transition-all';
+            card.innerHTML = `
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-goldLight">${escapeHtml(name)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(status)}</span>
+                </div>
+                ${metaLine ? `<p class="text-[10px] text-ivory/55 mb-1.5">${escapeHtml(metaLine)}</p>` : ''}
+                <p class="text-xs text-ivory/90 leading-relaxed">${escapeHtml(wish)}</p>
+            `;
+            return card;
+        }
+
+        async function loadWishesFromSheet() {
+            if (!WISHES_API_URL) return;
+            try {
+                const res = await fetch(WISHES_API_URL);
+                if (!res.ok) return;
+                const data = await res.json();
+                const rows = Array.isArray(data && data.wishes) ? data.wishes : [];
+                if (!rows.length) return;
+                const wishesList = document.getElementById('wishes-list');
+                if (!wishesList) return;
+                const defaultCards = Array.from(wishesList.children);
+                wishesList.innerHTML = '';
+                rows.forEach(item => {
+                    if (!item || !item.name || !item.wish) return;
+                    wishesList.appendChild(createWishCard(
+                        String(item.name),
+                        String(item.status || 'Hadir'),
+                        String(item.group || ''),
+                        String(item.wish)
+                    ));
+                });
+                defaultCards.forEach(el => wishesList.appendChild(el));
+                wishCounter = wishesList.children.length;
+                const countEl = document.getElementById('wishes-count');
+                if (countEl) countEl.textContent = `${wishCounter} Ucapan`;
+            } catch (err) {
+                console.warn('Load wishes from Sheet failed:', err);
+            }
+        }
+
+        function saveWishToSheet(payload) {
+            if (!WISHES_API_URL) return;
+            try {
+                fetch(WISHES_API_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+            } catch (err) {
+                console.warn('Save wish to Sheet failed:', err);
+            }
+        }
 
         function openWhatsAppConfirmation(name, category, status, note, wish, guestCode) {
             const hadir = status === 'Hadir';
@@ -1235,26 +1298,20 @@
                 if (!name || !wish) return;
 
                 const wishesList = document.getElementById('wishes-list');
-                const badgeClass = status === 'Hadir'
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                    : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
-
-                const metaLine = displayGroup ? escapeHtml(displayGroup) : '';
-                const card = document.createElement('div');
-                card.className = 'glass-card rounded-2xl p-3.5 border-gold/55 transition-all';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold text-goldLight">${escapeHtml(name)}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(status)}</span>
-                    </div>
-                    ${metaLine ? `<p class="text-[10px] text-ivory/55 mb-1.5">${metaLine}</p>` : ''}
-                    <p class="text-xs text-ivory/90 leading-relaxed">${escapeHtml(wish)}</p>
-                `;
+                const card = createWishCard(name, status, displayGroup, wish);
 
                 if (wishesList) wishesList.prepend(card);
                 wishCounter++;
                 const countEl = document.getElementById('wishes-count');
                 if (countEl) countEl.textContent = `${wishCounter} Ucapan`;
+
+                saveWishToSheet({
+                    code: guestCode,
+                    name: name,
+                    status: status,
+                    group: displayGroup,
+                    wish: wish
+                });
 
                 document.getElementById('rsvp-form').reset();
                 const waMsg = buildWhatsAppMessage(name, category, status, note, wish, guestCode, displayGroup);
@@ -1593,6 +1650,7 @@
             initTeam();
             initRsvpNameCombobox();
             checkTicketParam();
+            loadWishesFromSheet();
             updateCountdown();
             setInterval(updateCountdown, 1000);
         });
