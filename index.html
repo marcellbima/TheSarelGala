@@ -600,10 +600,51 @@
             <div>
                 <div class="flex items-center justify-between mb-3">
                     <h4 class="font-serif text-base font-bold text-goldLight">Wishes & Prayers</h4>
-                    <span id="wishes-count" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/35 font-medium">11 Ucapan</span>
+                    <span id="wishes-count" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/35 font-medium">16 Ucapan</span>
                 </div>
 
                 <div id="wishes-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                    <div class="glass-card rounded-2xl p-3.5 border-gold/55 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Hans</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/30">Hadir</span>
+                        </div>
+                        <p class="text-[10px] text-ivory/55 mb-1.5">The Devil Wears Prada</p>
+                        <p class="text-xs text-ivory/90 leading-relaxed">10 tahun sudah Tuhan menyertai Sarel, penyertaan itu tidak akan berkurang sedikit pun di tahun-tahun mendatang, dan semoga Sarel semakin tajam terhadap Strength Utamanya, serta semakin mumpuni dalam supporting strength lainnya, ibarat buah-buah yang dihasilkan oleh sebuah pohon, buahnya bisa dinikmati oleh banyak orang, termasuk pemilik dan pekerja pohon tersebut</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 border-gold/55 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Riswanto</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/30">Hadir</span>
+                        </div>
+                        <p class="text-[10px] text-ivory/55 mb-1.5">Toy Story</p>
+                        <p class="text-xs text-ivory/90 leading-relaxed whitespace-pre-line">'satu kata' yg dapat mewakili perjalanan 'satu dekade' saya bersama sarel adalah 'kerasan' 😉
+
+Dalam bahasa Jawa, "kerasan" berarti betah, nyaman, atau merasa cocok sehingga ingin tetap tinggal/berada di suatu tempat.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 border-gold/55 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Suryanto</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/30">Hadir</span>
+                        </div>
+                        <p class="text-[10px] text-ivory/55 mb-1.5">The Devil Wears Prada</p>
+                        <p class="text-xs text-ivory/90 leading-relaxed">Sarel semakin sukses dan menjadi berkat bagi banyak keluarga.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 border-gold/55 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Sri Rama (Cen)</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-300 border-emerald-500/30">Hadir</span>
+                        </div>
+                        <p class="text-[10px] text-ivory/55 mb-1.5">Jumanji</p>
+                        <p class="text-xs text-ivory/90 leading-relaxed">Selamat ya</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 border-gold/55 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-goldLight">Lany</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full border bg-rose-500/20 text-rose-300 border-rose-500/30">Berhalangan</span>
+                        </div>
+                        <p class="text-xs text-ivory/90 leading-relaxed">Happy 10th Anniversary for Sarel, dear Ibu Lina, Pak Cakra and the whole team. Bigger and better and be a blessing to many more! 🙏🙏</p>
+                    </div>
                     <div class="glass-card rounded-2xl p-3.5 border-gold/55 transition-all">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-bold text-goldLight">Lina Sofiar</span>
@@ -1244,7 +1285,7 @@
         // ============================================================
         // 6. HANDLE RSVP & ADD TO WISHES WALL
         // ============================================================
-        let wishCounter = 11;
+        let wishCounter = 16;
 
         // Nomor WhatsApp penerima konfirmasi (format internasional, tanpa +)
         const WA_NUMBER = '6285954192985';
@@ -1270,13 +1311,51 @@
 
         const WISHES_SHEET_ID = '16MknrVQqjyc9R9SEZaYN7ZjHVEUYZmEDJ9kwVq4AL-4';
 
+        const MANUAL_FALLBACK_WISHES = [
+            {
+                name: 'Hans',
+                status: 'Hadir',
+                group: 'The Devil Wears Prada',
+                wish: '10 tahun sudah Tuhan menyertai Sarel, penyertaan itu tidak akan berkurang sedikit pun di tahun-tahun mendatang, dan semoga Sarel semakin tajam terhadap Strength Utamanya, serta semakin mumpuni dalam supporting strength lainnya, ibarat buah-buah yang dihasilkan oleh sebuah pohon, buahnya bisa dinikmati oleh banyak orang, termasuk pemilik dan pekerja pohon tersebut'
+            },
+            {
+                name: 'Riswanto',
+                status: 'Hadir',
+                group: 'Toy Story',
+                wish: `'satu kata' yg dapat mewakili perjalanan 'satu dekade' saya bersama sarel adalah 'kerasan' 😉\n\nDalam bahasa Jawa, "kerasan" berarti betah, nyaman, atau merasa cocok sehingga ingin tetap tinggal/berada di suatu tempat.`
+            },
+            {
+                name: 'Suryanto',
+                status: 'Hadir',
+                group: 'The Devil Wears Prada',
+                wish: 'Sarel semakin sukses dan menjadi berkat bagi banyak keluarga.'
+            },
+            {
+                name: 'Sri Rama (Cen)',
+                status: 'Hadir',
+                group: 'Jumanji',
+                wish: 'Selamat ya'
+            },
+            {
+                name: 'Lany',
+                status: 'Berhalangan',
+                group: '',
+                wish: 'Happy 10th Anniversary for Sarel, dear Ibu Lina, Pak Cakra and the whole team. Bigger and better and be a blessing to many more! 🙏🙏'
+            }
+        ];
+
         function renderWishesRows(rows) {
             if (!Array.isArray(rows) || !rows.length) return;
             const wishesList = document.getElementById('wishes-list');
             if (!wishesList) return;
             const defaultCards = Array.from(wishesList.querySelectorAll('[data-default-wish="panitia"]'));
+            const sheetNames = new Set(rows.map(r => String((r && r.name) || '').trim().toLowerCase()).filter(Boolean));
+            const merged = [
+                ...MANUAL_FALLBACK_WISHES.filter(m => !sheetNames.has(m.name.toLowerCase())),
+                ...rows
+            ];
             wishesList.innerHTML = '';
-            rows.forEach(item => {
+            merged.forEach(item => {
                 if (!item || !item.name || !item.wish) return;
                 wishesList.appendChild(createWishCard(
                     String(item.name),
@@ -1302,7 +1381,7 @@
                     const status = val(3) || 'Hadir';
                     const group = val(4);
                     const wish = val(5);
-                    if (!name || !wish || name.toLowerCase() === 'nama') continue;
+                    if (!name || !wish || wish === '-' || name.toLowerCase() === 'nama') continue;
                     parsed.push({ name, status, group, wish });
                 }
                 if (parsed.length) renderWishesRows(parsed);
